@@ -51,7 +51,7 @@ export default function Change() {
     return (
       <>
         {header}
-        <main>
+        <main className="grouped">
           <div className="stack tight"><h1>{isOpen(s, rid, previous) ? '다른 시간을 골라 주세요.' : `${previous} 예약이 마감됐어요.`}</h1><p className="sub">{where}</p></div>
           {!host ? <Feedback tone="info" title="주최자가 새 시간을 고르고 있어요.">정해지면 참석 여부를 다시 여쭤볼게요.</Feedback>
             : times.length ? (
@@ -85,15 +85,17 @@ export default function Change() {
     return (
       <>
         {header}
-        <main>
+        <main className="grouped">
           <div className="stack tight">
             <h1>모두 참석할 수 있다고 응답했어요.</h1>
+            <p className="sub">{where}</p>
+          </div>
+          <div className="card">
             <div className="duo">
               <p><span className="cap">참석 가능 응답</span><br /><span className="num">{t.available}/{t.total}명</span></p>
               <p><span className="cap">변경 시간</span><br /><span className="num">{live!.time}</span></p>
             </div>
-            <p className="sub">{where}</p>
-            <p className="sub">아직 예약 전이에요. 변경된 시간의 예약 조건을 확인해 주세요.</p>
+            <p className="sub center">아직 예약 전이에요. 변경된 시간의 예약 조건을 확인해 주세요.</p>
           </div>
           <div className="card flush"><MemberRows s={s} status={(id) => <AttStatus a={t.answers[id]} />} /></div>
         </main>
@@ -112,9 +114,9 @@ export default function Change() {
   return (
     <>
       {header}
-      <main>
+      <main className="grouped">
         <div className="stack tight"><h1>변경된 시간에 참석할 수 있나요?</h1><p className="sub">{where}</p></div>
-        <div className="stack tight">
+        <div className="card">
           <Shift label="시간" from="기존" before={meeting.time} after={live!.time} />
           <p className="cap">{live!.reason === 'soldout' ? `${meeting.time} 좌석이 마감됐어요.` : '참석하기 어려운 친구가 있어 시간을 조정해요.'}</p>
         </div>
@@ -128,7 +130,7 @@ export default function Change() {
           {!changing && <p role="status"><Status tone="success">응답이 저장됐어요. 다른 항목을 고르면 바꿀 수 있어요.</Status></p>}
         </fieldset>
         {host && problem && <Feedback tone="warning" title="참석하기 어려운 구성원이 있어요.">다른 시간을 고르거나 기존 후보를 다시 비교해 주세요.</Feedback>}
-        <section className="stack tight">
+        <section className="card">
           <div className="row between"><h2>친구들의 응답</h2><p className="title-lg">{answered}/{t.total}명</p></div>
           <progress value={answered} max={t.total} aria-label="재확인 응답 현황" />
           <MemberRows s={s} status={(id) => <AttStatus a={t.answers[id]} />} />

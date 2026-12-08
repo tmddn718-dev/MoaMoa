@@ -58,9 +58,9 @@ export default function Home() {
     return (
       <>
         {header}
-        <main>
+        <main className="grouped">
           <div className="stack tight">
-            <p className="title-lg">{dateLabel(meeting.date)}</p>
+            <p className="sub">{dateLabel(meeting.date)}</p>
             <h1>{meeting.name}</h1>
             <p className="sub">우리의 저녁이 정해졌어요.</p>
           </div>
@@ -84,14 +84,16 @@ export default function Home() {
     return (
       <>
         {header}
-        <main>
+        <main className="grouped">
           <div className="stack tight">
             <p className="reco">모임 주최자의 요청</p>
             <h1>예산을 조금 높여도 괜찮을까요?</h1>
             <p className="sub">현재 예산{g.parkingRequired && '과 주차'} 조건을 모두 충족하는 식당이 없어요.</p>
           </div>
-          <Shift label="예산" before={won(mine!.budget!)} after={won(s.adjust.to)} />
-          <p className="cap">1인 기준 · 기존 조건을 유지해도 괜찮아요.</p>
+          <div className="card">
+            <Shift label="예산" before={won(mine!.budget!)} after={won(s.adjust.to)} />
+            <p className="cap center">1인 기준 · 기존 조건을 유지해도 괜찮아요.</p>
+          </div>
         </main>
         <div className="bottomcta">
           <Button size="xl" onClick={() => answer(true)}>{won(s.adjust.to)}으로 조정하기</Button>
@@ -244,12 +246,8 @@ export default function Home() {
           {noMatch ? (
             <div className="stack">
               <h2>{g.parkingRequired ? '예산과 주차 조건에 맞는 식당이 없어요.' : '예산 조건에 맞는 식당이 없어요.'}</h2>
-              <div className="box">
-                <p className="cap">현재 조건</p>
-                <p><strong>1인 {won(g.budgetCap!)} 이하{g.parkingRequired && ' · 주차 가능'}</strong></p>
-              </div>
               <fieldset className="field">
-                <legend className="title">예산을 조정해 볼까요?</legend>
+                <legend>예산을 조정해 볼까요?</legend>
                 <p className="sub">해당 조건을 입력한 친구에게 먼저 동의를 받아요.</p>
                 <div className="stack tight">
                   {[...new Set([g.budgetCap!, 25000, 30000])].filter((n) => n >= g.budgetCap!).map((n) => (

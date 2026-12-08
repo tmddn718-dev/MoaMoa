@@ -35,7 +35,7 @@ Primitive(`tokens/primitive.css`, HEX는 여기만) → Semantic(`tokens/semanti
 | h1 | 24/32 | 700 |
 | h2 | 18/26 | 600 |
 | h3 | 18/26 | 600 |
-| `.price` | 17/24 | 600 |
+| `.price` | 16/24 | 600 |
 | body, `.title-lg` | 16/24 | 400 / 600 |
 | `.sub` `.meta` | 14/21 | 400 |
 | `.cap` | 13/19 | 400 |
@@ -72,7 +72,7 @@ Primitive(`tokens/primitive.css`, HEX는 여기만) → Semantic(`tokens/semanti
 | Shift | 현재 → 제안 | 예산·시간 변경 |
 | `.ballot` | 의견 입력 | 식당 한 곳 = 흰 카드, 같은 너비 응답 3개 |
 | `.bottomcta` | | safe-area 반영, 행동이 없으면 만들지 않음 |
-| `main.grouped` | 홈·의견·결정·예약 확인 | `--color-bg-page` 바탕 위 흰 카드 한 장 = 한 묶음 |
+| `main.grouped` | 홈(확정 후 포함)·의견·결정·예약 확인·일정 변경·예산 조정 요청 | `--color-bg-page` 바탕 위 흰 카드 한 장 = 한 묶음 |
 
 ## 접근성
 측정값은 `MOAMOA_QA_REPORT.md`. 옅은 면(`.subtle` `.info` `.feedback`) 위에서는 tertiary 글자색을 secondary로 바꿔요.

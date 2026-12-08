@@ -134,10 +134,7 @@ export default function Reserve() {
         )}
 
         {sent || left.length ? <ReservationSummary s={s} rid={rid} time={time} compact /> : (
-          <section className="stack tight">
-            <h2 className="title-lg">예약 정보</h2>
-            <ReservationSummary s={s} rid={rid} time={time} />
-          </section>
+          <ReservationSummary s={s} rid={rid} time={time} />
         )}
 
         <div className="card">

@@ -20,7 +20,7 @@ button, summary, label, .btn { -webkit-tap-highlight-color: transparent; user-se
 .app { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--color-bg-canvas); display: flex; flex-direction: column; }
 main { flex: 1; padding: var(--spacing-6) var(--layout-page-margin) var(--spacing-8); display: flex; flex-direction: column; gap: var(--spacing-8); }
 main.compare { gap: var(--spacing-5); }
-main.finish { padding-top: var(--spacing-10); }
+main.finish { justify-content: safe center; }
 .stack { display: flex; flex-direction: column; gap: var(--spacing-3); }
 .stack.tight { gap: var(--spacing-2); }
 .stack.loose { gap: var(--spacing-5); }
@@ -192,7 +192,7 @@ figure.thumb { position: relative; overflow: hidden; }
 .thumb figcaption { position: absolute; right: var(--spacing-1); bottom: var(--spacing-1); padding: 0 var(--spacing-1); border-radius: var(--radius-sm); background: var(--color-bg-inverse); color: var(--color-text-inverse); }
 .rows { display: flex; flex-direction: column; gap: var(--spacing-3); }
 .rows > li { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-3); padding: var(--spacing-4); }
-.rows .chip.pick { align-self: flex-end; justify-content: center; min-width: 112px; min-height: 40px; }
+.rows .chip.pick { justify-content: center; min-height: var(--layout-touch); border-radius: var(--radius-lg); }
 .rows .thumb { width: 88px; height: 88px; }
 .rowmain { all: unset; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-3); cursor: pointer; }
 .rowmain .top { display: flex; gap: var(--spacing-3); }
@@ -247,7 +247,7 @@ h1:focus { outline: none; } /* 화면 전환 때 옮기는 포커스 */
 .condtile.on > .value, .condtile.on > svg { color: var(--color-text-link); }
 .chips.big .chip { flex: 1 1 auto; justify-content: center; min-height: 48px; }
 .chips.equal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.chips.equal .chip { justify-content: center; min-height: 48px; padding: 0 var(--spacing-1); font-size: 15px; text-align: center; }
+.chips.equal .chip { justify-content: center; min-height: 48px; padding: 0 var(--spacing-1); font-size: 14px; text-align: center; }
 .summary-card { display: flex; gap: var(--spacing-3); align-items: flex-start; }
 .summary-card > .thumb { width: 72px; height: 72px; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-3); }
@@ -333,3 +333,16 @@ main.grouped { background: var(--color-bg-page); gap: var(--spacing-6); }
 .grouped .cand.on { background: var(--color-bg-selected); border-color: var(--color-border-selected); box-shadow: 0 0 0 1px var(--color-border-selected); }
 .cand .head, .ballot > li > div:first-child { padding-bottom: var(--spacing-3); border-bottom: 1px solid var(--color-border-default); }
 .card.flush > .linkrow:last-child { border-bottom: 0; }
+
+/* 정렬 보정: 글자 버튼·아이콘 버튼의 글자 끝을 본문 오른쪽 선에 맞춘다. */
+:is(.row.between, .list > li) > .btn.ghost.sm:last-child { margin-right: calc(var(--spacing-3) * -1); }
+.list > li > .btn.ghost.md:last-child { margin-right: calc(var(--spacing-4) * -1); }
+.row.between > .iconbtn:last-child { margin-right: calc(var(--spacing-3) * -1); }
+/* 카드 끝의 접기 줄은 줄 높이만큼 여백이 겹치므로 위아래를 같게 맞춘다. */
+.card:not(.flush, .booking) > .fold:last-child { margin-bottom: calc(var(--spacing-3) * -1); }
+.bottomcta > p { text-align: center; }
+.duo { text-align: center; }
+.card:not(.flush, .booking) > .fold:first-child { margin-top: calc(var(--spacing-3) * -1); }
+.center { text-wrap: balance; }
+.cand .num > .unit { margin-left: var(--spacing-1); }
+.grouped .tiles > .btn.secondary { background: var(--color-bg-surface); border-color: var(--color-border-default); }

@@ -170,7 +170,7 @@ export function ReservationSummary({ s, rid, time, compact }: { s: State; rid: s
       <details className="fold card booking">
         <summary>
           <span className="grow">
-            <span className="title-lg">예약 정보</span>
+            <span className="cap">예약 정보</span>
             <h3>{r.name}</h3>
             <span>{dateLabel(meeting.date)} {time} · {meeting.headcount}명</span>
             <span className="sub">1인 {priceRange(r)} 예상</span>
@@ -183,6 +183,7 @@ export function ReservationSummary({ s, rid, time, compact }: { s: State; rid: s
   }
   return (
     <div className="card">
+      <h2 className="cap">예약 정보</h2>
       <div className="summary-card">
         <div className="grow">
           <h3>{r.name}</h3>

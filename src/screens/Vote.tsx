@@ -204,9 +204,9 @@ export default function Vote() {
                         <span className="row nowrap head">
                           {host && <input type="radio" name="pick" checked={on} onChange={() => setPick(id)} />}
                           <h3 className="grow">{restaurant(id).name}</h3>
-                          <span className="num">{t.available}/{t.total}<span className="sr-only">명 참석 가능</span></span>
+                          <span className="num">{t.available}/{t.total}<span className="unit">명 참석</span></span>
                         </span>
-                        <span className="sub">참석 가능{votedCount === total && ` · 선호 ${t.prefer}명`}</span>
+                        {votedCount === total && <span className="sub">선호 {t.prefer}명</span>}
                         <Checks s={s} rid={id} slot stack problems={brief} quietDiet={!on && id !== recommended} note={attendanceNote(s, id).join(' · ')} />
                       </Body>
                       {on && clash && (altTime || !!clash.budget || !!clash.diet) && (
