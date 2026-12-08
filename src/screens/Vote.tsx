@@ -125,7 +125,7 @@ export default function Vote() {
                     </div>
                     <div>
                       <p><span className="price">{priceRange(r)}</span> <span className="cap">/ 1인</span></p>
-                      <p className="sub">{travelOf(s, id, s.role) === undefined ? '내 이동시간 정보 없음' : `내 이동시간 ${travelOf(s, id, s.role)}분 (가상)`}</p>
+                      <p className="sub">{travelOf(s, id, s.role) === undefined ? '내 이동시간 정보 없음' : `내 이동시간 ${travelOf(s, id, s.role)}분`}</p>
                     </div>
                     <Checks s={s} rid={id} slot problems />
                     <Chips equal legend={`${r.name}에 참석할 수 있나요?`} hideLegend options={CHOICES} value={[answers[id] ?? '']} onChange={([v]) => answer(id, v as Att)} />
@@ -250,7 +250,7 @@ export default function Vote() {
                   )}
                   <Fold title="다른 예약 가능 시간 확인하기">
                     <dl className="split">{s.compare.map((id) => <div key={id}><dt>{restaurant(id).name}</dt><dd>{openTimes(s, id).join(', ') || '없음'}</dd></div>)}</dl>
-                    <p className="cap">{s.availOld ? '다시 확인이 필요한 정보예요.' : '방금 확인 · 시연 데이터'} 예약 가능은 좌석 확보가 아니에요.</p>
+                    <p className="cap">{s.availOld ? '다시 확인이 필요한 정보예요.' : '방금 확인'} 예약 가능은 좌석 확보가 아니에요.</p>
                   </Fold>
                 </>
               )}

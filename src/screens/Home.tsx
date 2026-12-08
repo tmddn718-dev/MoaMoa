@@ -72,7 +72,6 @@ export default function Home() {
               {records}
             </Fold>
           </div>
-          <p className="cap">시연용 가상 예약 정보예요. 실제 예약되지 않았어요.</p>
         </main>
       </>
     );
@@ -266,12 +265,12 @@ export default function Home() {
               {adjustStates.includes('agreed') && <p className="cap">친구가 조정에 동의했어요.</p>}
               {ownBudget ? <Button size="xl" onClick={() => go('join')}>내 예산 조건 수정하기</Button>
                 : host && <Button size="xl" disabled={preview <= g.budgetCap! || waiting}
-                  onClick={() => { set((st) => requestAdjust(st, preview)); toast('조건 입력자에게 조정 요청을 남겼어요. (시연)'); }}>{waiting ? '친구의 동의를 기다리는 중' : '조건 조정 요청하기'}</Button>}
+                  onClick={() => { set((st) => requestAdjust(st, preview)); toast('조건 입력자에게 조정 요청을 남겼어요.'); }}>{waiting ? '친구의 동의를 기다리는 중' : '조건 조정 요청하기'}</Button>}
               {host && !ownBudget && !waiting && preview <= g.budgetCap! && <p className="cap">조정할 예산을 고르면 요청할 수 있어요.</p>}
             </div>
           ) : (
             <>
-              <SectionHeader title={`검토할 식당 ${main.length}곳`} description={`${time} 기준 · 가상 식당·이동시간`}
+              <SectionHeader title={`검토할 식당 ${main.length}곳`} description={`${time} 기준`}
                 action={
                   <SelectWrap><select className="select" aria-label="정렬" value={sort} onChange={(e) => setSort(e.target.value)}>
                     <option value="fit">조건 우선순</option>
@@ -347,7 +346,7 @@ export default function Home() {
             <ConditionMatchRows rows={match(s, d.id).rows} />
             <dl className="kv">
               <div><Term>분위기</Term><dd>{d.mood}</dd></div>
-              <div><Term>주차</Term><dd>{d.parking ? '가능 · 주차 요금 정보 없음' : '불가'}</dd></div>
+              <div><Term>주차</Term><dd>{d.parking || '불가'}</dd></div>
               <div><Term>개별룸</Term><dd>{d.privateRoom ? '있음 · 이용 가능 여부 확인 필요' : '없음'}</dd></div>
               <div><Term>음식 제한</Term><dd>{DIET_LABEL[dietState(s, d.id)]}</dd></div>
               <div><Term>주소</Term><dd>{d.address}</dd></div>
@@ -357,12 +356,10 @@ export default function Home() {
             </Fold>
             <Fold title="친구들의 이동시간" summary={travelStats(s, d.id).max === null ? '정보 없음' : `최장 ${travelStats(s, d.id).max}분`}>
               <dl className="kv">{members(s).map((m) => <div key={m.id}><dt>{m.name}</dt><dd>{travelOf(s, d.id, m.id) === undefined ? '정보 없음' : `${travelOf(s, d.id, m.id)}분 · ${s.conditions[m.id].transport || '교통수단 미입력'}`}</dd></div>)}</dl>
-              <p className="cap">실제 경로 검색이 아닌 가상 이동시간이에요.</p>
             </Fold>
             <Fold title="예약 가능한 시간" summary={openTimes(s, d.id).join(', ') || '없음'}>
-              <p className="cap">{s.availOld ? '다시 확인이 필요해요.' : '방금 확인 · 시연 데이터'} 예약 가능은 좌석이 확보됐다는 뜻이 아니에요.</p>
+              <p className="cap">{s.availOld ? '다시 확인이 필요해요.' : '방금 확인'} 예약 가능은 좌석이 확보됐다는 뜻이 아니에요.</p>
             </Fold>
-            <p className="cap">실제 식당이 아닌 시연용 가상 정보예요.</p>
             {host && !frozen && <Button size="lg" onClick={() => { toggle(d.id); setDetail(''); }}>{s.compare.includes(d.id) ? '비교 후보에서 빼기' : '비교 후보에 추가하기'}</Button>}
           </>
         )}

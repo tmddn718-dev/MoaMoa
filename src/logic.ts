@@ -151,7 +151,7 @@ export function match(s: State, rid: string) {
     });
   }
   if (g.parkingRequired || g.parkingPreferred) {
-    rows.push({ key: 'parking', label: '주차', required: g.parkingRequired, value: r.parking ? '주차 가능' : '주차 불가', evidence: '식당 등록 정보 (가상)', status: r.parking ? 'matched' : 'unmatched' });
+    rows.push({ key: 'parking', label: '주차', required: g.parkingRequired, value: r.parking ? '주차 가능' : '주차 불가', evidence: '식당 등록 정보', status: r.parking ? 'matched' : 'unmatched' });
   }
   const diet = dietState(s, rid);
   if (diet !== 'none') {
@@ -228,7 +228,7 @@ export function gates(s: State, rid: string) {
     { key: 'attendance', ok: t.all, label: `${time} 전원 참석 가능`, detail: `${t.total}명 중 ${t.available}명 참석 가능` },
     { key: 'required', ok: !hard.length, label: '예산·주차 등 필수 조건', detail: hard.length ? hard.map((x) => `${x.label} ${x.status === 'unknown' ? '확인 필요' : '미충족'}`).join(', ') : '충족' },
     { key: 'allergy', ok: diet === 'none' || diet === 'done', label: '음식 제한 확인', detail: DIET_LABEL[diet] },
-    { key: 'slot', ok: open && !s.availOld, label: `${time} 예약 가능 여부`, detail: !open ? '예약 마감' : s.availOld ? '다시 확인이 필요해요' : '방금 확인 · 시연 데이터' },
+    { key: 'slot', ok: open && !s.availOld, label: `${time} 예약 가능 여부`, detail: !open ? '예약 마감' : s.availOld ? '다시 확인이 필요해요' : '방금 확인' },
   ];
   return { list, ok: list.every((x) => x.ok) };
 }
@@ -393,7 +393,7 @@ export function resolveBooking(s: State, now: string): State {
   return confirm(s, now);
 }
 const confirm = (s: State, now: string): State =>
-  ({ ...s, change: null, reservation: { status: 'confirmed', code: `DEMO-${now.replace(/\D/g, '').slice(-6)}`, checkedAt: now } });
+  ({ ...s, change: null, reservation: { status: 'confirmed', code: `MM-${now.replace(/\D/g, '').slice(-6)}`, checkedAt: now } });
 /** 기존 요청의 결과만 조회한다. 새 예약 요청을 보내지 않는다. */
 export const checkOutcome = (s: State, now: string): State => {
   if (s.reservation.status !== 'outcome_unknown') return s;

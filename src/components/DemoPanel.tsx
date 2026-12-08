@@ -46,7 +46,7 @@ export default function DemoPanel() {
   return (
     <>
       <div className="demobar">
-        <span>시연 프로토타입 · 가상 데이터 · {me?.name ?? '민호'} 화면</span>
+        <span>{me?.name ?? '민호'} 화면</span>
         <button onClick={() => setOpen(true)}><SlidersHorizontal size={16} aria-hidden />시연 패널</button>
       </div>
       <Sheet title="시연 패널" open={open} onClose={() => setOpen(false)}>

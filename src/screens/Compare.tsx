@@ -54,9 +54,9 @@ export default function Compare() {
     ['음식', (id) => restaurant(id).category],
     ['분위기', (id) => restaurant(id).mood],
     ['개별룸', (id) => (restaurant(id).privateRoom ? '있음 · 확인 필요' : '없음')],
-    ['주차 요금', (id) => (restaurant(id).parking ? '정보 없음' : '주차 불가')],
+    ['주차 요금', (id) => (restaurant(id).parking.split(' · ')[1] ?? '주차 불가')],
     ['대표 메뉴', (id) => restaurant(id).menu[0][0]],
-    ['확인 시점', () => (s.availOld ? '다시 확인 필요' : '방금 (시연)')],
+    ['확인 시점', () => (s.availOld ? '다시 확인 필요' : '방금')],
   ];
   const shownDetails = details.filter(([, f]) => !diff || new Set(list.map((r) => f(r.id))).size > 1);
 
@@ -80,7 +80,7 @@ export default function Compare() {
         {!!list.length && (
           <>
             <div className="row between">
-              <p className="cap">{list.map((r) => r.name).join(' · ')} (가상 데이터)</p>
+              <p className="cap">{list.map((r) => r.name).join(' · ')}</p>
               {edit && <Button look="ghost" size="sm" onClick={() => setEditing(true)}>후보 변경</Button>}
             </div>
             <table aria-label="핵심 비교표">
@@ -135,7 +135,6 @@ export default function Compare() {
                     ))}
                   </tbody>
                 </table>
-                <p className="cap">실제 경로 검색이 아닌 가상 이동시간이에요.</p>
               </Fold>
             </div>
           </>

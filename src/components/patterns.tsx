@@ -71,14 +71,14 @@ export function ConditionMatchRows({ rows }: { rows: Row[] }) {
   );
 }
 
-/** 가상 식당의 AI 생성 예시 이미지. 사진이 없거나 불러오지 못하면 같은 비율의 자리표시. wide = 16:9 */
+/** 식당 사진(AI 생성 이미지). 사진이 없거나 불러오지 못하면 같은 비율의 자리표시. wide = 16:9 */
 export const Thumb = ({ rid, wide }: { rid: string; wide?: boolean }) => {
   const { photo } = restaurant(rid);
   const [broken, setBroken] = useState(false);
   const cls = `thumb d${RESTAURANTS.findIndex((r) => r.id === rid) + 1}${wide ? ' wide' : ''}`;
   return photo && !broken
-    ? <figure className={cls}><img src={photo} alt="AI로 만든 가상 식당 예시 이미지" onError={() => setBroken(true)} /><figcaption>AI 예시</figcaption></figure>
-    : <div className={cls} role="img" aria-label="가상 식당 예시 이미지"><UtensilsCrossed aria-hidden />예시 이미지</div>;
+    ? <figure className={cls}><img src={photo} alt="식당 사진" onError={() => setBroken(true)} /></figure>
+    : <div className={cls} role="img" aria-label="식당 사진 없음"><UtensilsCrossed aria-hidden />사진 준비 중</div>;
 };
 
 export function MemberRows({ s, status }: { s: State; status: (id: string) => React.ReactNode }) {
@@ -160,9 +160,9 @@ export function ReservationSummary({ s, rid, time, compact }: { s: State; rid: s
     <dl className="kv">
       <div><Term>주소</Term><dd>{r.address}</dd></div>
       <div><Term>예약자</Term><dd>{members(s)[0].name} (주최자)</dd></div>
-      <div><Term>주차</Term><dd>{r.parking ? '가능 · 요금 정보 없음' : '불가'}</dd></div>
-      <div><Term>예약금</Term><dd>없음 (가상)</dd></div>
-      <div><Term>취소·변경</Term><dd>방문 하루 전까지 (가상)</dd></div>
+      <div><Term>주차</Term><dd>{r.parking || '불가'}</dd></div>
+      <div><Term>예약금</Term><dd>없음</dd></div>
+      <div><Term>취소·변경</Term><dd>방문 하루 전까지</dd></div>
     </dl>
   );
   if (compact) {
@@ -223,9 +223,9 @@ function icsHref(title: string, date: string, time: string, location: string) {
   const day = date.replaceAll('-', '');
   const [h, m] = time.split(':').map(Number);
   const at = (hour: number) => `${day}T${String(hour).padStart(2, '0')}${String(m).padStart(2, '0')}00`;
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//moamoa//demo//KO', 'BEGIN:VEVENT', `UID:moamoa-${at(h)}`,
-    `DTSTAMP:${at(h)}`, `DTSTART:${at(h)}`, `DTEND:${at(Math.min(h + 2, 23))}`, `SUMMARY:${title} (시연)`, `LOCATION:${location}`,
-    'DESCRIPTION:시연용 가상 예약이에요. 실제 예약되지 않았어요.', 'END:VEVENT', 'END:VCALENDAR'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//moamoa//KO', 'BEGIN:VEVENT', `UID:moamoa-${at(h)}`,
+    `DTSTAMP:${at(h)}`, `DTSTART:${at(h)}`, `DTEND:${at(Math.min(h + 2, 23))}`, `SUMMARY:${title}`, `LOCATION:${location}`,
+    'END:VEVENT', 'END:VCALENDAR'];
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(lines.join('\r\n'))}`;
 }
 
@@ -239,21 +239,20 @@ export function ConfirmedCard({ s, rid, time, onShare }: { s: State; rid: string
       <div className="card">
         <Thumb rid={rid} wide />
         <div className="stack tight">
-          <span className="status ok">예약 완료 (시연)</span>
+          <span className="status ok">예약 완료</span>
           <h2>{r.name}</h2>
           <p className="num">{time}</p>
           <When date={dateLabel(meeting.date)} people={meeting.headcount} />
         </div>
         <dl className="kv">
-          <div><Term>위치</Term><dd>{r.address}<div className="cap">가상 식당이라 지도는 제공하지 않아요.</div></dd></div>
-          <div><Term>주차</Term><dd>{r.parking ? '가능 · 요금 정보 없음' : '불가'}</dd></div>
+          <div><Term>위치</Term><dd>{r.address}</dd></div>
+          <div><Term>주차</Term><dd>{r.parking || '불가'}</dd></div>
         </dl>
       </div>
       <div className="tiles">
         <a className="btn secondary lg" href={icsHref(`${meeting.name} · ${r.name}`, meeting.date, time, r.address)} download="moamoa.ics">캘린더 추가</a>
         <button type="button" className="btn secondary lg" onClick={onShare}>일정 공유하기</button>
       </div>
-      <p className="cap">캘린더 일정에도 '시연' 가상 예약으로 표시돼요.</p>
       <div className="card">
         <h3 className="title-lg">참석 예정 친구 {list.length}명</h3>
         <ul className="row">{list.map((m, i) => <li key={m.id}><Avatar name={m.name} i={i} /><span className="sr-only">{m.name}</span></li>)}</ul>
@@ -261,11 +260,11 @@ export function ConfirmedCard({ s, rid, time, onShare }: { s: State; rid: string
       <div className="card flush">
         <Fold title="예약 상세 및 변경 조건">
           <dl className="kv">
-            <div><Term>예약번호</Term><dd>{s.reservation.code} (가상)</dd></div>
+            <div><Term>예약번호</Term><dd>{s.reservation.code}</dd></div>
             <div><Term>예약자</Term><dd>{list[0].name}</dd></div>
             <div><Term>예상 비용</Term><dd>1인 {priceRange(r)}</dd></div>
-            <div><Term>예약금</Term><dd>없음 (가상)</dd></div>
-            <div><Term>취소·변경</Term><dd>방문 하루 전까지 (가상)</dd></div>
+            <div><Term>예약금</Term><dd>없음</dd></div>
+            <div><Term>취소·변경</Term><dd>방문 하루 전까지</dd></div>
             {match(s, rid).rows.some((x) => x.key === 'allergy') && <div><Term>안내</Term><dd>음식 제한은 방문할 때 매장에 한 번 더 알려주세요.</dd></div>}
           </dl>
         </Fold>

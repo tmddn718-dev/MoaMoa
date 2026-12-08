@@ -50,7 +50,6 @@ export default function Reserve() {
           <div className="stack center hero">
             <span className="done-mark tone-success"><CircleCheck size={40} aria-hidden /></span>
             <h1>예약이 완료됐어요.</h1>
-            <p className="cap">시연용 가상 예약이에요. 실제 예약되지 않았어요.</p>
           </div>
           <div className="stack">
             <Thumb rid={rid} wide />
@@ -103,7 +102,7 @@ export default function Reserve() {
           {(diet === 'party' || diet === 'done') && <div><dt>당사자 확인</dt><dd>{diet === 'done' ? '완료' : '필요'}</dd></div>}
         </dl>
       ) : <p>아직 매장에 문의하지 않았어요.</p>}
-      <p className="cap">매장 문의 결과 · {record ? record.time : time} 방문 기준{record && ' · 가상 답변'}</p>
+      <p className="cap">매장 문의 결과 · {record ? record.time : time} 방문 기준{record && ' · 답변 기록됨'}</p>
     </>
   );
 
@@ -129,7 +128,7 @@ export default function Reserve() {
             {older && <p>{time}에도 같은 조리 조건이 적용되는지 매장에 다시 확인해 주세요.</p>}
             {dietRecord}
             {older && <p className="cap">이전 기록 ({older.time} 기준) · 별도 조리 {ANSWERS[older.answer][1]} · 교차 접촉 방지 {ANSWERS[older.answer][2]}</p>}
-            {diet === 'party' && <p className="cap">당사자의 확인은 안전을 보장한다는 뜻이 아니에요.{!myTurn && ` 음식 제한을 입력한 본인이 직접 확인해야 해요. (시연 패널에서 ${members(s).filter((m) => g.allergyMembers.includes(m.id)).map((m) => m.name).join(', ')} 화면으로 전환)`}</p>}
+            {diet === 'party' && <p className="cap">당사자의 확인은 안전을 보장한다는 뜻이 아니에요.{!myTurn && ` 음식 제한을 입력한 본인이 직접 확인해야 해요.`}</p>}
           </section>
         )}
 
@@ -152,7 +151,7 @@ export default function Reserve() {
           </Fold>
           {diet === 'done' && <Fold title="음식 제한 확인 기록" summary="매장 답변 · 당사자 확인 완료">{dietRecord}</Fold>}
         </div>
-        {s.availOld && host && <Button look="secondary" onClick={() => { set((st) => ({ ...st, availOld: false })); toast('예약 가능 여부를 다시 확인했어요. (시연)'); }}>예약 가능 여부 다시 확인하기</Button>}
+        {s.availOld && host && <Button look="secondary" onClick={() => { set((st) => ({ ...st, availOld: false })); toast('예약 가능 여부를 다시 확인했어요.'); }}>예약 가능 여부 다시 확인하기</Button>}
       </main>
       <div className="bottomcta">
         {myTurn ? (
@@ -178,14 +177,14 @@ export default function Reserve() {
             <>
               {!check.ok && <p className="cap">남은 확인: {left.map((x) => x.label).join(', ')}</p>}
               <Button size="xl" disabled={!check.ok} loading={status === 'pending'} onClick={() => set(startBooking)}>
-                {status === 'pending' ? '예약 요청 확인 중' : status === 'failed' ? '다시 예약 요청하기 (시연)' : '예약하기 (시연)'}
+                {status === 'pending' ? '예약 요청 확인 중' : status === 'failed' ? '다시 예약 요청하기' : '예약하기'}
               </Button>
             </>
           )}
       </div>
       <Sheet title="매장 문의 결과" open={asking} onClose={() => setAsking(false)}>
         <fieldset className="field">
-          <legend>매장이 어떻게 답했나요? (시연)</legend>
+          <legend>매장이 어떻게 답했나요?</legend>
           <div className="stack tight">
             {(Object.keys(ANSWERS) as DietAnswer[]).map((k) => <Option key={k} name="diet-answer" checked={answer === k} onSelect={() => setAnswer(k)}>{ANSWERS[k][0]}</Option>)}
           </div>

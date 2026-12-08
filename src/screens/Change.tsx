@@ -57,7 +57,7 @@ export default function Change() {
             : times.length ? (
               <fieldset className="field">
                 <legend>대체 시간</legend>
-                <p className="cap">{s.availOld ? '다시 확인이 필요한 정보예요.' : '방금 확인 · 시연 데이터'}</p>
+                <p className="cap">{s.availOld ? '다시 확인이 필요한 정보예요.' : '방금 확인'}</p>
                 <div className="stack tight">
                   {TIMES.filter((x) => x !== previous && r.times.includes(x)).map((x) => (
                     <TimeOption key={x} time={x} open={times.includes(x)} checked={slot === x} onSelect={() => setSlot(x)} />
