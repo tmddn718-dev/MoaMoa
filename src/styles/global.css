@@ -272,10 +272,10 @@ h3 > .reco { margin-left: var(--spacing-1); }
 .checkline { display: flex; align-items: center; gap: var(--spacing-2); min-height: var(--layout-touch); cursor: pointer; }
 .checkline input, .option input[type='checkbox'] { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--color-action-primary); }
 .checkline:has(input:disabled) { color: var(--color-text-disabled); cursor: not-allowed; }
-/* 후보 선택: 선택한 곳만 파란 테두리와 옅은 면 */
+/* 후보 선택: 선택한 곳만 파란 테두리. 면은 흰색을 유지해 정보가 읽히게 한다 */
 .decide { display: flex; flex-direction: column; gap: var(--spacing-3); }
 .cand { border: 1px solid transparent; border-radius: var(--radius-xl); }
-.cand.on { border-color: var(--color-border-selected); background: var(--color-bg-selected); --color-text-tertiary: var(--gray-700); }
+.cand.on { border-color: var(--color-border-selected); }
 .cand > .body { display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-4); }
 .cand .head { gap: var(--spacing-3); }
 .cand > label.body { cursor: pointer; }
@@ -309,9 +309,8 @@ dialog.modal[open] { display: flex; flex-direction: column; gap: var(--spacing-3
 @media (min-width: 768px) { .app { border-inline: 1px solid var(--color-border-default); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-/* 섹션 제목 역할의 legend · 선택 카드 안의 변경 비교 · 3지선다 응답 */
+/* 섹션 제목 역할의 legend · 3지선다 응답 */
 .field > legend.title { font-size: 18px; line-height: 26px; }
-.cand.on .change > span:last-child.new { background: var(--color-bg-surface); }
 .chips.equal .chip { border-radius: var(--radius-lg); }
 
 /* 매장 답변: 항목 왼쪽, 답 오른쪽 */
@@ -329,7 +328,7 @@ dialog.modal[open] { display: flex; flex-direction: column; gap: var(--spacing-3
 main.grouped { background: var(--color-bg-page); gap: var(--spacing-6); }
 .grouped :is(.card, .cand, .ballot > li, .rows > li, .box) { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--card-radius); }
 .grouped .box.warning { background: var(--color-status-warning-bg); border-color: var(--color-status-warning-border); }
-.grouped .cand.on { background: var(--color-bg-selected); border-color: var(--color-border-selected); box-shadow: 0 0 0 1px var(--color-border-selected); }
+.grouped .cand.on { border-color: var(--color-border-selected); box-shadow: 0 0 0 1px var(--color-border-selected); }
 .cand .head, .ballot > li > div:first-child { padding-bottom: var(--spacing-3); border-bottom: 1px solid var(--color-border-default); }
 .card.flush > .linkrow:last-child { border-bottom: 0; }
 
