@@ -91,7 +91,7 @@ main.finish { justify-content: safe center; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--spacing-2); }
 .chips.scroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--layout-page-margin) * -1); padding: var(--spacing-1) var(--layout-page-margin); scrollbar-width: none; }
 .chip { position: relative; flex: none; max-width: 100%; padding-block: var(--spacing-1); display: inline-flex; align-items: center; gap: var(--spacing-1); min-height: 36px; padding: 0 var(--spacing-3);
-  border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-bg-surface); color: var(--color-text-secondary); font-weight: 600; cursor: pointer;
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: var(--color-bg-surface); color: var(--color-text-secondary); font-size: 14px; font-weight: 500; cursor: pointer;
   transition: background var(--motion-normal) var(--ease-standard); }
 .chip input { position: absolute; opacity: 0; inset: -4px 0; margin: 0; z-index: 1; cursor: pointer; }
 .chip:has(input:checked) { background: var(--color-bg-selected); border-color: var(--color-border-selected); color: var(--color-text-link); }
@@ -192,7 +192,7 @@ figure.thumb { position: relative; overflow: hidden; }
 .thumb figcaption { position: absolute; right: var(--spacing-1); bottom: var(--spacing-1); padding: 0 var(--spacing-1); border-radius: var(--radius-sm); background: var(--color-bg-inverse); color: var(--color-text-inverse); }
 .rows { display: flex; flex-direction: column; gap: var(--spacing-3); }
 .rows > li { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-3); padding: var(--spacing-4); }
-.rows .chip.pick { justify-content: center; min-height: var(--layout-touch); border-radius: var(--radius-lg); }
+.rows .chip.pick { justify-content: center; min-height: var(--layout-touch); border-radius: var(--radius-lg); font-size: 16px; font-weight: 600; } /* 칩 모양이 아니라 카드의 선택 버튼 */
 .rows .thumb { width: 88px; height: 88px; }
 .rowmain { all: unset; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-3); cursor: pointer; }
 .rowmain .top { display: flex; gap: var(--spacing-3); }
@@ -247,7 +247,7 @@ h1:focus { outline: none; } /* 화면 전환 때 옮기는 포커스 */
 .condtile.on > .value, .condtile.on > svg { color: var(--color-text-link); }
 .chips.big .chip { flex: 1 1 auto; justify-content: center; min-height: 48px; }
 .chips.equal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.chips.equal .chip { justify-content: center; min-height: 48px; padding: 0 var(--spacing-1); font-size: 14px; text-align: center; }
+.chips.equal .chip { justify-content: center; min-height: 48px; padding: 0 var(--spacing-1); text-align: center; }
 .summary-card { display: flex; gap: var(--spacing-3); align-items: flex-start; }
 .summary-card > .thumb { width: 72px; height: 72px; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-3); }
@@ -260,7 +260,7 @@ main.home, main.decision { gap: var(--spacing-6); }
 h3 > .reco { margin-left: var(--spacing-1); }
 .condbox { padding-block: var(--spacing-2) var(--spacing-3); }
 .filterbar { display: flex; align-items: center; gap: var(--spacing-2); flex-wrap: wrap; }
-.filterbar > .btn { border-color: var(--color-border-default); }
+.filterbar > .btn { border-color: var(--color-border-default); font-weight: 500; }
 /* 식당 정보 아래의 모임 적합성 영역 */
 .fit { display: flex; flex-direction: column; gap: var(--spacing-1); padding: var(--spacing-3) var(--spacing-4); border-radius: var(--radius-lg); background: var(--color-bg-subtle); }
 .compare table th, .compare table td { padding-inline: var(--spacing-1); text-align: center; vertical-align: middle; }
