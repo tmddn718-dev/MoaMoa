@@ -93,7 +93,7 @@ export default function Vote() {
           <button role="tab" aria-selected={tab === 'all'} onClick={() => setTab('all')}>모임 현황</button>
         </div>
       )}
-      <main>
+      <main className="grouped">
         {tab === 'mine' ? (
           <>
             <div className="stack tight">
@@ -145,38 +145,42 @@ export default function Vote() {
                 );
               })}
             </ul>
-            <fieldset className="field">
-              <legend>가장 가고 싶은 식당 (선택)</legend>
-              <div className="stack tight">
-                {[...s.compare, ''].map((id) => (
-                  <Option key={id || 'none'} name="prefer" checked={prefer === id} disabled={!!id && answers[id] !== 'available'}
-                    onSelect={() => { setPrefer(id); setDropped(false); }}>
-                    <span className="grow">{id ? restaurant(id).name : '특별히 없어요'}</span>
-                  </Option>
-                ))}
-              </div>
-              <p className="cap" role="status">{dropped ? '참석이 어려운 곳으로 바꿔서 선호 선택을 해제했어요.' : '참석 가능하다고 답한 곳 중에서 고를 수 있어요.'}</p>
-            </fieldset>
+            <div className="card">
+              <fieldset className="field">
+                <legend>가장 가고 싶은 식당 (선택)</legend>
+                <div className="stack tight">
+                  {[...s.compare, ''].map((id) => (
+                    <Option key={id || 'none'} name="prefer" checked={prefer === id} disabled={!!id && answers[id] !== 'available'}
+                      onSelect={() => { setPrefer(id); setDropped(false); }}>
+                      <span className="grow">{id ? restaurant(id).name : '특별히 없어요'}</span>
+                    </Option>
+                  ))}
+                </div>
+                <p className="cap" role="status">{dropped ? '참석이 어려운 곳으로 바꿔서 선호 선택을 해제했어요.' : '참석 가능하다고 답한 곳 중에서 고를 수 있어요.'}</p>
+              </fieldset>
+            </div>
           </>
         ) : (
           <>
             {votedCount < total ? (
               <div className="stack">
                 <h1>아직 {total - votedCount}명의 응답을 기다리고 있어요.</h1>
-                <div className="check-progress">
-                  <p>응답 완료 <strong>{votedCount}/{total}명</strong></p>
-                  <progress value={votedCount} max={total} aria-label="의견 응답 현황" />
+                <div className="card">
+                  <div className="check-progress">
+                    <p>응답 완료 <strong>{votedCount}/{total}명</strong></p>
+                    <progress value={votedCount} max={total} aria-label="의견 응답 현황" />
+                  </div>
+                  <ul className="list">
+                    {waiting.map((m) => (
+                      <li key={m.id}>
+                        <Avatar name={m.name} i={m.i} />
+                        <span className="grow">{m.name}<div className="cap">아직 의견을 남기지 않았어요.</div></span>
+                        <Button look="ghost" aria-label={`${m.name}에게 의견 다시 요청`}
+                          onClick={() => copyLink(toast, 'vote', `${m.name}에게 보낼 링크를 복사했어요. 직접 보내 주세요.`)}>다시 요청</Button>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="list">
-                  {waiting.map((m) => (
-                    <li key={m.id}>
-                      <Avatar name={m.name} i={m.i} />
-                      <span className="grow">{m.name}<div className="cap">아직 의견을 남기지 않았어요.</div></span>
-                      <Button look="ghost" aria-label={`${m.name}에게 의견 다시 요청`}
-                        onClick={() => copyLink(toast, 'vote', `${m.name}에게 보낼 링크를 복사했어요. 직접 보내 주세요.`)}>다시 요청</Button>
-                    </li>
-                  ))}
-                </ul>
               </div>
             ) : (
               <div className="stack tight">
@@ -235,7 +239,7 @@ export default function Vote() {
                 })}
               </div>
             </fieldset>
-            <div>
+            <div className="card flush">
               <button type="button" className="linkrow" onClick={() => setSheet('responses')}>친구들의 의견 보기<ChevronRight size={20} aria-hidden /></button>
               {votedCount < total && (
                 <>

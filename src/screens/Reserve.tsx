@@ -110,14 +110,14 @@ export default function Reserve() {
   return (
     <>
       <Header title="예약 확인" onBack={() => go(host ? 'vote' : 'home')} />
-      <main>
+      <main className="grouped">
         <div className="stack tight">
           <h1>{title}</h1>
           {text && <p className="sub">{text}</p>}
         </div>
 
         {!!others.length && !sent && (
-          <ul className="list" aria-label="해결되지 않은 확인 사항">
+          <ul className="list card flush" aria-label="해결되지 않은 확인 사항">
             {others.map((x) => <li key={x.key}><span className="grow">{x.label}<div className="cap">{x.detail}</div></span><Status tone="warning">확인 필요</Status></li>)}
           </ul>
         )}
@@ -140,7 +140,7 @@ export default function Reserve() {
           </section>
         )}
 
-        <div>
+        <div className="card">
           {!sent && (
             <div className="check-progress">
               <p className="row between"><span className="title-lg">예약 전 확인</span><strong>{done.length}/{check.list.length} 완료</strong></p>

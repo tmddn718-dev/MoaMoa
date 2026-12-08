@@ -202,7 +202,7 @@ export default function Home() {
   return (
     <>
       {header}
-      <main className="home">
+      <main className="home grouped">
         <section className="stack">
           <div className="stack tight">
             <p className="sub">{dateLabel(meeting.date)} {time} · {meeting.headcount}명</p>
@@ -309,7 +309,7 @@ export default function Home() {
           )}
         </section>
 
-        <section>{records}</section>
+        <section className="card flush">{records}</section>
       </main>
 
       {(comparing || showNext) && (

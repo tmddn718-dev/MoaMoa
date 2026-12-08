@@ -64,14 +64,15 @@ Primitive(`tokens/primitive.css`, HEX는 여기만) → Semantic(`tokens/semanti
 | Option / TimeOption | checked·disabled | 56px 라디오 카드 |
 | MeetingChangeCard | 마감 / 변경 시간 | 전→후, 이유, 유지, 다시 확인 |
 | Chips, Fold, Sheet, ConfirmDialog | 네이티브 input·details·dialog | |
-| `.rows` | 식당 목록 | 88px 썸네일, 구분선, 적합성은 `.fit` 회색 상자 |
+| `.rows` | 식당 목록 | 식당 한 곳 = 흰 카드, 88px 썸네일, 적합성은 `.fit` 회색 상자 |
 | GroupConditionSummary | 요약 상자 + 시트 | 전체 조건은 시트에서 |
 | Stepper | 단계 한 줄 + 3칸 막대 | |
 | `.compare` | 3열 비교표 | 상세·이동시간은 접기 |
-| `.decide` `.cand` | 라디오 후보 카드 | 선택한 카드만 파란 테두리, 해결책은 카드 안 |
+| `.decide` `.cand` | 라디오 후보 카드 | 흰 카드 + 이름 줄 구분선, 선택하면 2px 파란 테두리·옅은 면, 해결책은 카드 안 |
 | Shift | 현재 → 제안 | 예산·시간 변경 |
-| `.ballot` | 의견 입력 | 구분선 목록, 같은 너비 응답 3개 |
+| `.ballot` | 의견 입력 | 식당 한 곳 = 흰 카드, 같은 너비 응답 3개 |
 | `.bottomcta` | | safe-area 반영, 행동이 없으면 만들지 않음 |
+| `main.grouped` | 홈·의견·결정·예약 확인 | `--color-bg-page` 바탕 위 흰 카드 한 장 = 한 묶음 |
 
 ## 접근성
 측정값은 `MOAMOA_QA_REPORT.md`. 옅은 면(`.subtle` `.info` `.feedback`) 위에서는 tertiary 글자색을 secondary로 바꿔요.
