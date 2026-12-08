@@ -191,12 +191,10 @@ figure.thumb { position: relative; overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb figcaption { position: absolute; right: var(--spacing-1); bottom: var(--spacing-1); padding: 0 var(--spacing-1); border-radius: var(--radius-sm); background: var(--color-bg-inverse); color: var(--color-text-inverse); }
 .rows { display: flex; flex-direction: column; }
-.rows > li { position: relative; display: flex; align-items: flex-start; padding: var(--spacing-4) 0; border-bottom: 1px solid var(--color-border-default); }
-.rows > li > .pick { position: absolute; top: var(--spacing-2); right: calc(var(--spacing-2) * -1); width: var(--layout-touch); height: var(--layout-touch); display: grid; place-items: center; cursor: pointer; }
-.pick input { width: 22px; height: 22px; margin: 0; accent-color: var(--color-action-primary); cursor: pointer; }
-.rows > li:has(> .pick) .info { padding-right: var(--spacing-8); }
+.rows > li { display: flex; flex-direction: column; align-items: stretch; gap: var(--spacing-3); padding: var(--spacing-4) 0; border-bottom: 1px solid var(--color-border-default); }
+.rows .chip.pick { align-self: flex-end; justify-content: center; min-width: 112px; min-height: 40px; }
 .rows .thumb { width: 88px; height: 88px; }
-.rowmain { all: unset; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-3); cursor: pointer; }
+.rowmain { all: unset; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-3); cursor: pointer; }
 .rowmain .top { display: flex; gap: var(--spacing-3); }
 .rowmain .info { gap: 2px; }
 .rowmain:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }

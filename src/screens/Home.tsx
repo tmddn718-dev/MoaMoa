@@ -164,9 +164,11 @@ export default function Home() {
             {voted && !t.all && <span className="cap">{attendanceNote(s, rid).join(' · ')}</span>}
           </span>
         </button>
+        {/* 네모 체크박스 대신 글자가 있는 담기 버튼. 상태는 글자와 면색으로 알린다. */}
         {host && !frozen && (
-          <label className="pick">
-            <input type="checkbox" checked={picked} onChange={() => toggle(rid)} aria-label={`${r.name} 비교 후보에 담기`} />
+          <label className="chip pick">
+            <input type="checkbox" checked={picked} onChange={() => toggle(rid)} aria-label={`${r.name} 비교에 담기`} />
+            {picked ? '비교에 담음' : '비교에 담기'}
           </label>
         )}
       </li>
