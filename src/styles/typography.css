@@ -1,0 +1,14 @@
+/* Display 28 · Page 24 · Section 18 · Card 18 · Body 16 · Secondary 14 · Supporting 13 · Label 12 */
+body { font: 400 16px/24px 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+h1 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.015em; }
+h3 { font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+.title-lg { font-size: 16px; line-height: 24px; font-weight: 600; }
+.sub { font-size: 14px; line-height: 21px; color: var(--color-text-secondary); }
+.cap { font-size: 13px; line-height: 19px; color: var(--color-text-tertiary); }
+.meta { font-size: 14px; line-height: 21px; color: var(--color-text-tertiary); }
+.price { font-size: 17px; line-height: 24px; font-weight: 600; }
+.num { font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em; } /* 화면에서 가장 중요한 숫자 하나 */
+.num-md { font-size: 20px; line-height: 28px; font-weight: 600; }
+.unit { font-size: 14px; font-weight: 400; color: var(--color-text-secondary); letter-spacing: 0; }
