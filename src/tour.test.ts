@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { guide, TOURS } from './tour.ts';
+import { EXTRAS, guide, TOURS } from './tour.ts';
 import {
   addCandidate, answerAdjust, confirmDiet, demoConditions, demoMeeting, match, recordDiet, requestAdjust, requestRecheck, resolveBooking,
-  respondRecheck, saveCondition, saveMeeting, slotTime, startBooking, submitVote, latestRecheck, tally, type State,
+  respondRecheck, saveCondition, saveMeeting, slotTime, startBooking, submitVote, latestRecheck, tally, members, responded, recommended, type State,
 } from './logic.ts';
 
 const demo = (s: State) => { const g = guide(s); assert.ok(g.act, `시연 버튼 없음: ${g.hint}`); return g.act!.run(s); };
@@ -44,4 +44,29 @@ test('시나리오 3: 동의하면 바뀌고 거절하면 유지', () => {
   const no = demo(answerAdjust(asked, 'sy', false));
   assert.equal(no.conditions.sy.budget, 20000);
   assert.equal(guide(no).act!.route, 'tour');
+});
+
+test('시나리오 2: 18:30·20:00을 골라도 예약까지 간다', () => {
+  for (const time of ['18:30', '20:00']) {
+    let s = resolveBooking(startBooking(TOURS[1].start()), '2026-12-09T10:00:00.000Z');
+    s = requestRecheck(s, 'a', time);
+    s = respondRecheck(s, latestRecheck(s, 'a')!.id, 'sw', 'available');
+    s = book(demo(demo(s)));
+    assert.deepEqual([s.reservation.status, slotTime(s, 'a')], ['confirmed', time]);
+  }
+});
+
+test('시나리오 3: 3만원에 동의하면 온담이 예산을 충족한다', () => {
+  const s = answerAdjust(requestAdjust(TOURS[2].start(), 30000), 'sy', true);
+  assert.equal(match(s, 'a').rows.find((r) => r.key === 'budget')!.status, 'matched');
+});
+
+test('추가 예외 상태의 시작 조건', () => {
+  const [waiting, conflict, diet, failed, unknown] = EXTRAS.map((x) => x.start());
+  assert.equal(members(waiting).filter((m) => responded(waiting, m.id)).length, 4);
+  assert.equal(recommended(conflict), undefined);
+  assert.equal(startBooking({ ...diet, selected: 'a' }).reservation.status, 'idle');
+  const f = resolveBooking(startBooking(failed), 'T1'); assert.equal(f.reservation.status, 'failed');
+  const u = resolveBooking(startBooking(unknown), 'T1'); assert.equal(u.reservation.status, 'outcome_unknown');
+  assert.equal(startBooking(u).reservation.status, 'outcome_unknown'); // 중복 요청 불가
 });

@@ -90,5 +90,15 @@ out.push({ title: 'proto', boards: [{ id: 'S06-1930-ready', name: 'S06 19:30 예
   { id: 'S04-ask', name: 'S04 의견 요청', html: device + markup(screen.Compare, { ...normal, asked: false }) },
   { id: 'S03-booked-1930', name: 'S03 19:30 예약 후 모임 홈', html: device + markup(screen.Home, L.resolveBooking(re5ok, NOW)) },
 ] });
+// Figma 프로토타입 전용: 평가자 시작 화면과 예산 조정 결과
+const Tour = (await load('/src/screens/Tour.tsx')).default;
+const asked = L.requestAdjust(none, 25000);
+out.push({ title: 'figma', boards: [
+  { id: 'X-tour', name: '프로토타입 시작', html: device + markup(Tour, L.initialState()) },
+  { id: 'X-budget-agreed', name: '예산 조정 동의 결과', html: device + markup(screen.Home, L.answerAdjust(asked, 'sy', true)) },
+  { id: 'X-budget-declined', name: '예산 조정 거절 결과', html: device + markup(screen.Home, L.answerAdjust(asked, 'sy', false)) },
+  { id: 'X-diet-inquiry', name: '19:00 매장 문의 전', html: device + markup(screen.Reserve, picked) },
+  { id: 'X-allergy-1930', name: '19:30 당사자 확인', html: device + markup(screen.Reserve, { ...L.recordDiet(re5, 'a', 'ok'), role: 'js' }) },
+] });
 writeFileSync(process.argv[2], JSON.stringify(out));
 await vite.close();

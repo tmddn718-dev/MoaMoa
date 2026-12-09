@@ -1,6 +1,6 @@
 // 평가자용 시작 화면. 서비스 기능 화면이 아니다.
 import { useApp } from '../app.ts';
-import { TOURS } from '../tour.ts';
+import { EXTRAS, TOURS } from '../tour.ts';
 import { Button } from '../components/ui.tsx';
 
 export default function Tour() {
@@ -21,6 +21,13 @@ export default function Tour() {
             onClick={() => { set(() => ({ ...t.start(), tour: t.id, run: Date.now() })); go(t.route); }}>{t.cta}</Button>
         </section>
       ))}
+      <section className="stack tight">
+        <h2 className="title-lg">그 밖의 예외 상태</h2>
+        {EXTRAS.map((x) => (
+          <Button key={x.title} size="lg" look="outline" onClick={() => { set(() => ({ ...x.start(), run: Date.now() })); go(x.route); }}>{x.title}</Button>
+        ))}
+        <p className="cap">예약 요청 실패·결과 불명은 '예약하기'를 눌러야 나타나요.</p>
+      </section>
       <ul className="cap">
         <li>시연용 프로토타입이에요. 식당·구성원·예약 정보는 모두 가상이에요.</li>
         <li>실제 예약, 결제, 메시지 전송은 일어나지 않아요.</li>

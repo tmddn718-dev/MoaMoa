@@ -51,7 +51,7 @@ export default function DemoPanel() {
       <div className="demobar">
         <span>{tour ? `시나리오 ${tour.id} · ` : ''}{me?.name ?? '민호'} 화면</span>
         {tour && <button onClick={() => { set(() => ({ ...tour.start(), tour: tour.id, run: Date.now() })); go(tour.route); }}>처음부터</button>}
-        {tour && <button onClick={() => go('tour')}>목록</button>}
+        <button onClick={() => go('tour')}>목록</button>
         <button onClick={() => setOpen(true)}><SlidersHorizontal size={16} aria-hidden />시연 패널</button>
       </div>
       {g && (

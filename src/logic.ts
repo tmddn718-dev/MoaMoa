@@ -235,9 +235,12 @@ export function gates(s: State, rid: string) {
   return { list, ok: list.every((x) => x.ok) };
 }
 
-/** 우선 검토 후보: 필수 조건 미충족이 아니고 예약 가능하며, 의견을 요청했다면 전원 참석 가능해야 한다. */
+/** 우선 검토 후보: 필수 조건 미충족이 아니고 예약 가능하며, 의견을 요청했다면 전원 참석 가능해야 한다.
+ *  여럿이면 미확인 조건이 없는 곳 → 선호가 많은 곳 → 최장 이동시간이 짧은 곳. */
 export const recommended = (s: State) =>
-  s.compare.find((id) => match(s, id).group !== 'fail' && isOpen(s, id, slotTime(s, id)) && (!s.asked || tally(s, id).all));
+  s.compare
+    .filter((id) => match(s, id).group !== 'fail' && isOpen(s, id, slotTime(s, id)) && (!s.asked || tally(s, id).all))
+    .sort((x, y) => Number(match(s, x).group !== 'ok') - Number(match(s, y).group !== 'ok') || tally(s, y).prefer - tally(s, x).prefer || far(s, x) - far(s, y))[0];
 
 export type NextStep = 'pick' | 'diet' | 'closed' | 'required' | 'attendance' | 'waiting' | 'check' | 'ready';
 /** 고른 식당의 다음 행동. 예약을 진행할 수 없는 문제를 먼저 안내한다. */

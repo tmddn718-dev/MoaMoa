@@ -5,8 +5,8 @@
 ## 제출물 상태
 | 항목 | 상태 |
 |---|---|
-| [설명 자료 PDF (10쪽)](01_MOAMOA_Case_Study.pdf) | 작성됨. 지원자명·작업 기간·링크는 비어 있음 |
-| Figma 디자인·프로토타입 (과제 필수) | **아직 만들지 않음** |
+| [설명 자료 PDF (10쪽)](01_MOAMOA_Case_Study.pdf) | 작성됨. 저장소본은 지원자명을 비움(공개 저장소). 작업 기간 비어 있음 |
+| [Figma 디자인·프로토타입](https://www.figma.com/design/ExcZyJf8xf6qBCntUYoUAl) (과제 필수) | 만듦. **평가자 공유 권한 설정 전** |
 | 웹 프로토타입 | 로컬에서 동작. **공개 배포 전** |
 | 디자인 캔버스 (보조) | https://claude.ai/artifact/6UNG42AbG1GYumk29Q8SLM — 비공개 |
 | 시연 영상 | 없음 |
@@ -15,6 +15,10 @@
 웹 프로토타입 첫 화면에서 ① 친구들과 식당 정하기 → ② 예약 시간이 마감됐어요 → ③ 조건에 맞는 식당이 없어요(동의·거절). 상단 안내의 "시연 ·" 버튼은 다른 구성원의 행동을 대신 불러옵니다.
 
 실행: `npm install` 후 `npm run dev`
+
+## Figma 구성
+00 Start Here · 01 Case Study(PDF를 이미지로 넣은 10프레임) · 02 Prototype(시작점 4개) · 03 All Screens(S01~S10 24개 + 추가 X) · 04 UX Flow & Logic · 05 Components & Styles · 06 Research & AI Log.
+화면은 앱 마크업을 변환한 레이어입니다. 컴포넌트 인스턴스는 버튼·상태 표시줄·홈 인디케이터만 적용했습니다.
 
 ## 시연용 데이터
 식당·구성원·예약 정보는 모두 가상입니다. 실제 예약·결제·메시지 전송은 없습니다.
@@ -31,5 +35,7 @@ AI 웹 탐색(리서치), ChatGPT(개선안 탐색), Claude Code(구현·점검�
 - [ ] 리서치 원문 링크 7개를 직접 열어 요약이 맞는지 확인
 - [ ] PDF 10쪽 "사람이 보고 고친 것"을 실제 작업대로 확인
 - [ ] `AI_USAGE.md`의 "직접 검토·수정" 채우기, 리서치에 쓴 AI 도구 이름 적기
-- [ ] 지원자명·작업 기간·공개 링크를 `scripts/casestudy.mjs` 상단에 입력
-- [ ] Figma 제작, 웹 프로토타입 배포, 공유 권한을 시크릿 창에서 확인
+- [ ] 작업 기간을 넣어 제출용 PDF 만들기: `APPLICANT=이름 PERIOD=기간 OUT=../제출/01_MOAMOA_Case_Study.pdf node scripts/casestudy.mjs`
+- [ ] Figma 공유를 "링크가 있는 모든 사용자 · 보기"로 바꾸고 시크릿 창에서 확인
+- [ ] Figma에서 ▶ 재생해 시나리오 3개를 직접 눌러보기
+- [ ] 웹 프로토타입을 낼 경우 배포하고 링크 추가

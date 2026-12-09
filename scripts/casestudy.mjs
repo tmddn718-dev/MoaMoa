@@ -3,13 +3,14 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-// 지원자 정보와 공개 링크. 비워 두면 PDF에 넣지 않는다.
-const APPLICANT = '';
-const PERIOD = '';
-const LINKS = []; // 예: [['웹 프로토타입', 'https://…'], ['Figma', 'https://…']]
+// 지원자 정보와 공개 링크. 비워 두면 PDF에 넣지 않는다. 저장소가 공개라 이름은 파일에 적지 않는다.
+// 제출용: APPLICANT=이름 PERIOD=기간 OUT=../제출/01_MOAMOA_Case_Study.pdf node scripts/casestudy.mjs
+const APPLICANT = process.env.APPLICANT ?? '';
+const PERIOD = process.env.PERIOD ?? '';
+const LINKS = [['Figma', 'https://www.figma.com/design/ExcZyJf8xf6qBCntUYoUAl']]; // 웹 프로토타입은 배포 후 추가
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const tmp = mkdtempSync(join(tmpdir(), 'moamoa-deck-'));
@@ -22,7 +23,7 @@ const css = readdirSync(join(tmp, 'site/assets')).find((f) => f.endsWith('.css')
 const END = 'z-index:4"></div>'; // artboards.mjs의 기기 영역 끝. 설명 자료에는 기기 프레임을 넣지 않는다.
 for (const b of JSON.parse(readFileSync(join(tmp, 'boards.json'))).flatMap((r) => r.boards)) {
   writeFileSync(join(tmp, 'site', `${b.id}.html`),
-    `<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="stylesheet" href="assets/${css}"><style>html,body{overflow:hidden}.app{border:0;height:844px;min-height:0;overflow:hidden}.app main{flex:1;min-height:0;overflow:hidden}.app main>*{flex-shrink:0}.app>*:not(main):not(form){flex-shrink:0}</style><body><div class="app">${b.html.split(END)[1]}</div>`);
+    `<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="stylesheet" href="assets/${css}"><style>html,body{overflow:hidden}.app{border:0;height:844px;min-height:0;overflow:hidden}.app main{flex:1;min-height:0;overflow:hidden}.app main>*{flex-shrink:0}.app>*:not(main):not(form){flex-shrink:0}.bottomcta{box-shadow:none}</style><body><div class="app">${b.html.split(END)[1]}</div>`);
 }
 
 const ui = (id, caption, scale = 0.82) => `<figure class="ui"><div style="width:${390 * scale}px;height:${844 * scale}px"><iframe src="${id}.html" scrolling="no" style="transform:scale(${scale})"></iframe></div><figcaption>${caption}</figcaption></figure>`;
@@ -152,7 +153,7 @@ const PAGES = [
       ['개선안 탐색', 'ChatGPT', '문제 항목·UI 예시', '요청서로 정리해 전달', '조사 결과가 아님'],
       ['화면 이미지', 'Figma 이미지 생성<br>(gemini-3.1-flash-image)', '가상 식당 사진 3장', '자리표시를 사진으로 바꾸도록 요청', '실제 식당 아님'],
       ['구현·QA·문서', 'Claude Code<br>(UIBowl 참고 포함)', '코드, 상태 규칙, 점검, 이 자료', '화면을 보며 수정 요청', '실기기·보조기기 미검증'],
-      ['프로토타입 화면', 'Claude 디자인 캔버스', '화면 모음·재생', '전환 중 잘림 확인 요청', '게시본 자동 검증 불가'],
+      ['프로토타입 화면', 'Claude 디자인 캔버스<br>Figma MCP', '화면 모음·재생·연결', '전환 중 잘림 확인 요청', 'Figma는 웹 화면을 변환한 레이어'],
     ], 'small')}
     <h3>사람의 판단으로 바뀐 것</h3>
     <ul class="plain"><li>선택한 카드의 파란 배경이 정보를 읽기 어렵게 해 테두리만 남김 (오른쪽 전후)</li><li>상태 표시줄·노치·홈 인디케이터를 고려한 화면과 상·하단 고정</li><li>의견 시트, 19:30 예약 단계, 전환 중 잘림을 지적해 보완</li></ul>
@@ -200,8 +201,8 @@ td{border-bottom:1px solid #e5e7eb;padding:16px 16px 16px 0;vertical-align:top}t
 writeFileSync(join(tmp, 'site/deck.html'), html);
 // 넘치는 페이지를 찾으려면: DECK_HTML=1 node scripts/casestudy.mjs 로 HTML 위치를 받아 브라우저에서 연다.
 if (process.env.DECK_HTML) console.log(join(tmp, 'site/deck.html'));
-mkdirSync('docs/submission', { recursive: true });
-const out = resolve('docs/submission/01_MOAMOA_Case_Study.pdf');
+const out = resolve(process.env.OUT ?? 'docs/submission/01_MOAMOA_Case_Study.pdf');
+mkdirSync(dirname(out), { recursive: true });
 execFileSync(CHROME, ['--headless=new', '--no-pdf-header-footer', '--allow-file-access-from-files', `--user-data-dir=${join(tmp, 'profile')}`,
   '--virtual-time-budget=15000', `--print-to-pdf=${out}`, pathToFileURL(join(tmp, 'site/deck.html')).href], { stdio: 'ignore', timeout: 90000 });
 console.log(out);

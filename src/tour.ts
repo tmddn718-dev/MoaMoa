@@ -12,6 +12,19 @@ export const TOURS: { id: number; title: string; text: string; cta: string; rout
   { id: 3, title: '조건에 맞는 식당이 없어요', text: '친구에게 예산 조정을 제안하고, 동의를 받아 다시 찾아요.', cta: '조건 조정 체험하기', route: 'home', start: () => scenario('nomatch') },
 ];
 
+/** 그 밖의 예외 상태. 안내 없이 해당 상태에서 바로 시작한다. */
+export const EXTRAS: { title: string; text: string; route: Route; start: () => State }[] = [
+  { title: '아직 답하지 않은 친구', text: '4/5명 응답. 미응답은 동의로 보지 않아요.', route: 'vote', start: () => {
+    const s = scenario('normal');
+    const { sy: _, ...voted } = s.voted;
+    return { ...s, voted, attendance: Object.fromEntries(Object.entries(s.attendance).map(([r, a]) => [r, Object.fromEntries(Object.entries(a).filter(([id]) => id !== 'sy'))])), prefs: Object.fromEntries(Object.entries(s.prefs).filter(([id]) => id !== 'sy')) };
+  } },
+  { title: '모두 갈 수 있는 곳이 없어요', text: '의견이 엇갈려 대체 시간을 다시 확인해요.', route: 'vote', start: () => scenario('conflict') },
+  { title: '음식 제한이 해결되지 않았어요', text: '확인 전에는 예약할 수 없어요.', route: 'reserve', start: () => scenario('diet') },
+  { title: '예약 요청 실패', text: "'예약하기'를 누르면 전송에 실패해요.", route: 'reserve', start: () => ({ ...scenario('unknown'), demo: { soldout: false, fail: true } }) },
+  { title: '예약 결과를 알 수 없어요', text: "'예약하기'를 누르면 결과 조회부터 해야 해요.", route: 'reserve', start: () => scenario('unknown') },
+];
+
 export type Guide = { hint: string; act?: { label: string; run: (s: State) => State; route: Route } };
 
 const toList = { label: '시나리오 목록 보기', run: (s: State) => s, route: 'tour' as Route };
