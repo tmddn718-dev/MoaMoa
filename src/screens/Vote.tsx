@@ -5,7 +5,7 @@ import { copyLink, useApp } from '../app.ts';
 import { HOST, restaurant } from '../data.ts';
 import {
   conflicts, groupConditions, isOpen, locked, match, members, nextStep, openTimes, recommended as recommend, requestAdjust, requestRecheck,
-  responded, slotTime, submitVote, tally, travelOf, priceRange, type Att, type NextStep, type Reason,
+  responded, slotTime, submitVote, tally, travelOf, priceRange, type Att, type NextStep, type Reason, type State,
 } from '../logic.ts';
 import { Avatar, Button, Chips, Feedback, Fold, Header, Sheet, Status } from '../components/ui.tsx';
 import { ATT, attendanceNote, AttStatus, Checks, ConditionMatchRows, MemberRows, Option, Shift } from '../components/patterns.tsx';
@@ -13,6 +13,21 @@ import { ATT, attendanceNote, AttStatus, Checks, ConditionMatchRows, MemberRows,
 const CHOICES = (['available', 'unavailable', 'needs_confirmation'] as Att[]).map((a) => [a, ATT[a][1]] as [string, string]);
 const WHY = ['예산', '시간', '이동거리', '주차', '음식 제한', '개인 사정', '기타'].map((v) => [v, v] as [string, string]);
 const NONE: Reason = { why: [], times: [] };
+
+/** '구성원별 의견' 시트 내용. 디자인 캔버스 프로토타입(scripts/artboards.mjs)도 같이 쓴다. */
+export function Responses({ s, picked, onReserve }: { s: State; picked: string; onReserve?: () => void }) {
+  return (
+    <>
+      <MemberRows s={s} status={(m) => <Status tone={responded(s, m) ? 'success' : 'neutral'}>{responded(s, m) ? '응답 완료' : '미응답'}</Status>} />
+      {s.compare.map((id) => (
+        <Fold key={id} title={restaurant(id).name} summary={`참석 가능 ${tally(s, id).available}/${members(s).length}명`} open={id === picked}>
+          <MemberRows s={s} status={(m) => <AttStatus a={tally(s, id).answers[m]} />} />
+        </Fold>
+      ))}
+      {onReserve && !!picked && <Button look="secondary" size="lg" onClick={onReserve}>예약 조건 확인하기</Button>}
+    </>
+  );
+}
 
 export default function Vote() {
   const { s, set, go, toast } = useApp();
@@ -273,13 +288,7 @@ export default function Vote() {
           : <Button size="xl" disabled={step === 'pick'} onClick={ACTION[step][1]}>{ACTION[step][0]}</Button>}
       </div>
       <Sheet title="구성원별 의견" open={sheet === 'responses'} onClose={() => setSheet('')}>
-        <MemberRows s={s} status={(m) => <Status tone={responded(s, m) ? 'success' : 'neutral'}>{responded(s, m) ? '응답 완료' : '미응답'}</Status>} />
-        {s.compare.map((id) => (
-          <Fold key={id} title={restaurant(id).name} summary={`참석 가능 ${tally(s, id).available}/${total}명`} open={id === picked}>
-            <MemberRows s={s} status={(m) => <AttStatus a={tally(s, id).answers[m]} />} />
-          </Fold>
-        ))}
-        {host && !!picked && <Button look="secondary" size="lg" onClick={toReserve}>예약 조건 확인하기</Button>}
+        <Responses s={s} picked={picked} onReserve={host ? toReserve : undefined} />
       </Sheet>
       <Sheet title="맞지 않는 조건" open={sheet === 'required'} onClose={() => setSheet('')}>
         {!!picked && <ConditionMatchRows rows={match(s, picked).rows.filter((x) => x.required)} />}

@@ -77,5 +77,15 @@ const out = rows.map(([title, list]) => ({ title, boards: list.map(([id, name, c
   html: device + renderToStaticMarkup(h(AppContext.Provider, { value: { s, set() {}, go() {}, toast() {} } }, h(screen[comp], props)))
     .replace(/<dialog[\s\S]*?<\/dialog>/g, ''),
 })) }));
+// 프로토타입 전용: 캔버스 아트보드에는 없는 화면과, 닫혀 있어 정적 마크업에 안 나오는 의견 시트
+const { Responses } = await load('/src/screens/Vote.tsx');
+const markup = (comp, s, props) => renderToStaticMarkup(h(AppContext.Provider, { value: { s, set() {}, go() {}, toast() {} } }, h(comp, props)));
+for (const row of rows) for (const [id, , comp, s] of row[1]) {
+  const board = out.flatMap((r) => r.boards).find((b) => b.id === id);
+  if (comp === 'Vote' && board.html.includes('친구들의 의견 보기')) {
+    board.sheet = markup(Responses, s, { s, picked: board.html.includes('cand on') ? 'a' : '', onReserve() {} });
+  }
+}
+out.push({ title: 'proto', boards: [{ id: 'S06-1930-ready', name: 'S06 19:30 예약 확인', html: device + markup(screen.Reserve, re5ok) }] });
 writeFileSync(process.argv[2], JSON.stringify(out));
 await vite.close();
