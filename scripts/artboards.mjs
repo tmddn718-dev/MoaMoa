@@ -86,6 +86,9 @@ for (const row of rows) for (const [id, , comp, s] of row[1]) {
     board.sheet = markup(Responses, s, { s, picked: board.html.includes('cand on') ? 'a' : '', onReserve() {} });
   }
 }
-out.push({ title: 'proto', boards: [{ id: 'S06-1930-ready', name: 'S06 19:30 예약 확인', html: device + markup(screen.Reserve, re5ok) }] });
+out.push({ title: 'proto', boards: [{ id: 'S06-1930-ready', name: 'S06 19:30 예약 확인', html: device + markup(screen.Reserve, re5ok) },
+  { id: 'S04-ask', name: 'S04 의견 요청', html: device + markup(screen.Compare, { ...normal, asked: false }) },
+  { id: 'S03-booked-1930', name: 'S03 19:30 예약 후 모임 홈', html: device + markup(screen.Home, L.resolveBooking(re5ok, NOW)) },
+] });
 writeFileSync(process.argv[2], JSON.stringify(out));
 await vite.close();
