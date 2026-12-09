@@ -95,7 +95,7 @@ export default function Home() {
           </div>
         </main>
         <div className="bottomcta">
-          <Button size="xl" onClick={() => answer(true)}>{won(s.adjust.to)}으로 조정하기</Button>
+          <Button size="xl" onClick={() => answer(true)}>1인 {won(s.adjust.to)}까지 동의하기</Button>
           <Button size="xl" look="outline" onClick={() => answer(false)}>기존 예산 유지하기</Button>
         </div>
       </>
@@ -158,7 +158,7 @@ export default function Home() {
           </span>
           <span className="fit">
             <span className="row between">
-              {voted && <strong>{t.all ? `${t.total}명 모두 참석 가능` : `${t.available}/${t.total}명 참석 가능`}</strong>}
+              {voted && <strong>{t.all ? `${t.total}명 모두 참석 가능` : `${t.total}명 중 ${t.available}명 참석 가능`}</strong>}
               <span className="cap">{max === null ? '이동시간 정보 없음' : `최장 ${max}분`}</span>
             </span>
             <Checks s={s} rid={rid} slot />
@@ -182,6 +182,7 @@ export default function Home() {
   const ownBudget = mine?.budgetLevel === 'required' && !!mine.budget && mine.budget < preview;
   const adjustStates = Object.values(s.adjust?.responses ?? {});
   const waiting = adjustStates.includes('pending');
+  const declined = adjustStates.includes('declined');
 
   const change = s.change;
   const changed = change ? s.compare.filter((id) => match(s, id).group === 'fail') : [];
@@ -245,6 +246,14 @@ export default function Home() {
           {noMatch ? (
             <div className="stack">
               <h2>{g.parkingRequired ? '예산과 주차 조건에 맞는 식당이 없어요.' : '예산 조건에 맞는 식당이 없어요.'}</h2>
+              {declined ? (
+                <div className="box">
+                  <h3>친구가 기존 예산을 유지하기로 했어요.</h3>
+                  <p className="sub">조건은 바뀌지 않았어요. 같은 요청을 다시 보내지 않고 다른 방법을 볼 수 있어요.</p>
+                  <Button look="secondary" size="lg" onClick={() => setShowFail(true)}>지금 조건으로 식당 살펴보기</Button>
+                  {host && <Button look="ghost" onClick={() => go('start')}>모임 시간·지역 바꾸기</Button>}
+                </div>
+              ) : (<>
               <fieldset className="field">
                 <legend>예산을 조정해 볼까요?</legend>
                 <p className="sub">해당 조건을 입력한 친구에게 먼저 동의를 받아요.</p>
@@ -261,12 +270,12 @@ export default function Home() {
                 {!!found.length && <p className="sub">{found.map((r) => r.name).join(', ')}</p>}
                 <p className="cap">예산{g.parkingRequired && '·주차'} 기준이에요. 예약 가능 여부와 음식 제한은 별도로 확인해요.</p>
               </div>
-              {adjustStates.includes('declined') && <p className="cap">친구가 기존 조건을 유지했어요.</p>}
               {adjustStates.includes('agreed') && <p className="cap">친구가 조정에 동의했어요.</p>}
               {ownBudget ? <Button size="xl" onClick={() => go('join')}>내 예산 조건 수정하기</Button>
                 : host && <Button size="xl" disabled={preview <= g.budgetCap! || waiting}
                   onClick={() => { set((st) => requestAdjust(st, preview)); toast('조건 입력자에게 조정 요청을 남겼어요.'); }}>{waiting ? '친구의 동의를 기다리는 중' : '조건 조정 요청하기'}</Button>}
               {host && !ownBudget && !waiting && preview <= g.budgetCap! && <p className="cap">조정할 예산을 고르면 요청할 수 있어요.</p>}
+              </>)}
             </div>
           ) : (
             <>
@@ -278,6 +287,9 @@ export default function Home() {
                     <option value="price">비용 낮은 순</option>
                   </select></SelectWrap>
                 } />
+              {adjustStates.includes('agreed') && !waiting && !s.compare.length && (
+                <Feedback tone="info" title="친구가 예산 조정에 동의했어요.">1인 {won(s.adjust!.to)} 이하 기준으로 다시 찾았어요.</Feedback>
+              )}
               {g.answered < g.total && (
                 <Feedback tone="warning" title={`아직 ${g.total - g.answered}명의 조건이 반영되지 않았어요.`}>응답이 오면 결과가 달라질 수 있어요.</Feedback>
               )}

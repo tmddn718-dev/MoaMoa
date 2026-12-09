@@ -37,7 +37,7 @@ export default function Change() {
   const scope = (
     <div>
       <p className="sub">이전 응답은 새 시간에 자동으로 적용되지 않아요.</p>
-      <Fold title="유지되는 것과 다시 확인하는 것">
+      <Fold title="시간 변경 시 달라지는 정보">
         <dl className="kv">
           <div><dt>유지</dt><dd>구성원 · 조건 · 후보 · 선호</dd></div>
           <div><dt>다시 확인</dt><dd>참석 · 예약 가능 · 음식 제한 답변 · 비용 · 주차</dd></div>

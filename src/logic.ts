@@ -31,6 +31,8 @@ export type Change = { label: string; before: string; after: string };
 export type Adjust = { to: number; responses: Record<string, 'pending' | 'agreed' | 'declined'> };
 export type State = {
   role: string;
+  tour?: number; // 평가자용 시나리오 번호
+  run?: number; // 시나리오를 다시 시작하면 바뀐다
   meeting: Meeting | null;
   names: Record<string, string>;
   conditions: Record<string, Cond>;

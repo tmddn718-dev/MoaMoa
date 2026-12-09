@@ -8,6 +8,7 @@ import {
   members, recordDiet, respondRecheck, scenario, type Scenario, type State,
 } from '../logic.ts';
 import { Button, Chips, Sheet } from './ui.tsx';
+import { guide, TOURS } from '../tour.ts';
 
 function simulate(s: State): State {
   let next: State = { ...s, meeting: s.meeting ?? demoMeeting() };
@@ -42,13 +43,23 @@ export default function DemoPanel() {
   const run = (fn: (s: State) => State, msg: string) => { set(fn); toast(msg); setOpen(false); };
   const req = s.selected ? latestRecheck(s, s.selected) : undefined;
   const me = members(s).find((m) => m.id === s.role);
+  const tour = TOURS.find((t) => t.id === s.tour);
+  const g = tour && guide(s);
 
   return (
     <>
       <div className="demobar">
-        <span>{me?.name ?? '민호'} 화면</span>
+        <span>{tour ? `시나리오 ${tour.id} · ` : ''}{me?.name ?? '민호'} 화면</span>
+        {tour && <button onClick={() => { set(() => ({ ...tour.start(), tour: tour.id, run: Date.now() })); go(tour.route); }}>처음부터</button>}
+        {tour && <button onClick={() => go('tour')}>목록</button>}
         <button onClick={() => setOpen(true)}><SlidersHorizontal size={16} aria-hidden />시연 패널</button>
       </div>
+      {g && (
+        <div className="guide" role="note" aria-label="시연 안내">
+          <p>{g.hint}</p>
+          {g.act && <button onClick={() => { set(g.act!.run); go(g.act!.route); }}>시연 · {g.act.label}</button>}
+        </div>
+      )}
       <Sheet title="시연 패널" open={open} onClose={() => setOpen(false)}>
         <Chips legend="누구의 화면으로 볼까요?" value={[s.role]}
           options={members(s).map((m, i) => [m.id, i === 0 ? `${m.name} (주최자)` : m.name])}

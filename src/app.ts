@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { State } from './logic.ts';
 
-export type Route = 'start' | 'join' | 'home' | 'compare' | 'vote' | 'reserve' | 'change';
+export type Route = 'tour' | 'start' | 'join' | 'home' | 'compare' | 'vote' | 'reserve' | 'change';
 export type App = {
   s: State;
   set: (fn: (s: State) => State) => void;

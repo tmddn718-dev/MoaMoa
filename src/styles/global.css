@@ -347,3 +347,10 @@ main.grouped { background: var(--color-bg-page); gap: var(--spacing-6); }
 .center { text-wrap: balance; }
 .cand .num > .unit { margin-left: var(--spacing-1); }
 .grouped .tiles > .btn.secondary { background: var(--color-bg-surface); border-color: var(--color-border-default); }
+
+/* 평가자용 시연 UI. 서비스 화면과 구분한다. */
+.guide { display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-3) var(--layout-page-margin); background: var(--color-bg-subtle); border-bottom: 1px dashed var(--color-border-default); font-size: 14px; }
+.guide button { align-self: flex-start; min-height: var(--layout-touch); padding: 0 var(--spacing-4); border: 1px dashed currentColor; border-radius: var(--radius-lg); background: var(--color-bg-surface); color: inherit; font-weight: 600; cursor: pointer; }
+.tour ul { padding-left: 1.2em; }
+.demobar > span { margin-right: auto; }
+.demobar button { white-space: nowrap; }

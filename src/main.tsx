@@ -11,10 +11,11 @@ import Compare from './screens/Compare.tsx';
 import Vote from './screens/Vote.tsx';
 import Reserve from './screens/Reserve.tsx';
 import Change from './screens/Change.tsx';
+import Tour from './screens/Tour.tsx';
 import './styles/global.css';
 
 const KEY = 'moamoa:v2';
-const SCREENS = { start: Start, join: Join, home: Home, compare: Compare, vote: Vote, reserve: Reserve, change: Change };
+const SCREENS = { tour: Tour, start: Start, join: Join, home: Home, compare: Compare, vote: Vote, reserve: Reserve, change: Change };
 const showDemo = !new URLSearchParams(location.search).has('demo', '0');
 
 function load(): State {
@@ -29,7 +30,7 @@ function load(): State {
 }
 const readRoute = (): Route => {
   const r = location.hash.slice(2);
-  return r in SCREENS ? (r as Route) : 'home';
+  return r in SCREENS ? (r as Route) : r ? 'home' : 'tour';
 };
 
 function Root() {
@@ -65,15 +66,15 @@ function Root() {
     timer.current = window.setTimeout(() => setMessage(''), 2800);
   };
   // 모임이 없으면 주소도 start로 맞춰, 생성 직후 완료 화면이 유지되게 한다.
-  useEffect(() => { if (!s.meeting && route !== 'start') go('start'); }, [s.meeting, route]);
-  const Screen = SCREENS[s.meeting ? route : 'start'];
+  useEffect(() => { if (!s.meeting && route !== 'start' && route !== 'tour') go('start'); }, [s.meeting, route]);
+  const Screen = SCREENS[s.meeting || route === 'tour' ? route : 'start'];
 
   return (
     <AppContext.Provider value={{ s, set, go, toast }}>
       <div className="app">
-        {showDemo && <DemoPanel />}
+        {showDemo && route !== 'tour' && <DemoPanel />}
         {/* 역할·시나리오가 바뀌면 화면의 임시 입력을 버린다. */}
-        <Screen key={`${route}:${s.role}`} />
+        <Screen key={`${route}:${s.role}:${s.run ?? 0}`} />
         <div className="toast" role="status">{message}</div>
       </div>
     </AppContext.Provider>

@@ -78,7 +78,7 @@ export default function Vote() {
   const toReserve = () => { choose(); go('reserve'); };
   const step = nextStep(s, picked);
   const ACTION: Record<NextStep, [string, () => void]> = {
-    pick: ['식당을 선택해 주세요', () => {}],
+    pick: ['우선 검토할 식당을 선택해 주세요', () => {}],
     diet: ['예약 조건 확인하기', toReserve],
     closed: ['시간 다시 확인하기', () => { choose(); go('change'); }],
     required: ['다른 식당 검토하기', () => setSheet('required')],
@@ -115,7 +115,7 @@ export default function Vote() {
               <h1>어느 식당에 갈 수 있나요?</h1>
               <p className="sub">{slotTime(s, s.compare[0])} 방문 · 내 일정과 조건을 기준으로 답해 주세요.</p>
               <div className="check-progress">
-                <p role="status">{answeredCount === s.compare.length ? <strong>{answeredCount}곳 모두 응답 완료</strong> : <>응답 완료 <strong>{answeredCount}/{s.compare.length}곳</strong></>}</p>
+                <p role="status">{answeredCount === s.compare.length ? <strong>후보 {answeredCount}곳 모두 선택했어요</strong> : <>응답 완료 <strong>{answeredCount}/{s.compare.length}곳</strong></>}</p>
                 <progress value={answeredCount} max={s.compare.length} aria-label="후보별 응답 현황" />
               </div>
               {outdated && (
@@ -219,7 +219,7 @@ export default function Vote() {
                         <span className="row nowrap head">
                           {host && <input type="radio" name="pick" checked={on} onChange={() => setPick(id)} />}
                           <h3 className="grow">{restaurant(id).name}</h3>
-                          <span className="num">{t.available}/{t.total}<span className="unit">명 참석</span></span>
+                          <span className="num">{t.available}/{t.total}<span className="unit">명 참석 가능</span></span>
                         </span>
                         {votedCount === total && <span className="sub">선호 {t.prefer}명</span>}
                         <Checks s={s} rid={id} slot stack problems={brief} quietDiet={!on && id !== recommended} note={attendanceNote(s, id).join(' · ')} />

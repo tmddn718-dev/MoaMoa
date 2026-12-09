@@ -11,7 +11,10 @@ npm run dev
 ```
 `npm test`(규칙·색 대비 검사), `npm run build`(`dist/` 정적 배포본). 주소에 `?demo=0`을 붙이면 시연 패널이 숨겨집니다.
 
-## 시연 순서 (상단 "시연 패널")
+## 시연 순서
+첫 화면에서 시나리오 3개(정상 예약 · 19:00 마감 · 예산 조정) 중 하나를 고르면 상단 안내를 따라 체험할 수 있습니다. 제출 자료는 [docs/submission](docs/submission/06_MOAMOA_Submission_Readme.md)에 있습니다.
+
+### 상단 "시연 패널"
 시나리오 A~F의 단계는 [docs/PROTOTYPE_SCENARIOS.md](docs/PROTOTYPE_SCENARIOS.md)에 있습니다. 필수 시연은 A(정상 흐름)와 D(19:00 예약 마감)입니다.
 
 ## 구조

@@ -92,7 +92,7 @@ export default function Reserve() {
     : diet === 'incompatible' ? ['이 식당은 음식 제한을 맞추기 어려워요.', '매장이 해당 음식을 뺄 수 없다고 답했어요.']
     : !left.length ? ['예약 전 확인을 마쳤어요.', '아직 예약이 확정된 것은 아니에요.']
     : others.length ? ['예약 전에 확인할 것이 있어요.', '아래 항목을 확인하면 예약할 수 있어요.']
-    : ['음식 제한을 추가로 확인해 주세요.', '확인하기 전에는 예약할 수 없어요.'];
+    : ['매장의 음식 제한 대응을 확인해 주세요.', '확인하기 전에는 예약할 수 없어요.'];
   const dietRecord = diet !== 'none' && diet !== 'member_unsure' && (
     <>
       {record ? (
@@ -156,7 +156,7 @@ export default function Reserve() {
       <div className="bottomcta">
         {myTurn ? (
           <>
-            <Button size="xl" onClick={() => { set((st) => confirmDiet(st, rid, st.role)); toast('확인 결과를 전달했어요.'); }}>매장 답변을 확인했고 방문할게요</Button>
+            <Button size="xl" onClick={() => { set((st) => confirmDiet(st, rid, st.role)); toast('확인 결과를 전달했어요.'); }}>매장 답변을 확인했어요. 방문할 수 있어요</Button>
             <Button look="ghost" onClick={() => go('vote')}>방문이 어려워요 · 의견 바꾸기</Button>
           </>
         ) : !host ? <p className="cap">예약은 주최자가 진행해요.</p>
