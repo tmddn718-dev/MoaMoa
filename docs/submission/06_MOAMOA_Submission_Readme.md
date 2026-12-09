@@ -7,14 +7,16 @@
 |---|---|
 | [설명 자료 PDF (10쪽)](01_MOAMOA_Case_Study.pdf) | 작성됨. 저장소본은 지원자명을 비움(공개 저장소). 작업 기간 비어 있음 |
 | [Figma 디자인·프로토타입](https://www.figma.com/design/ExcZyJf8xf6qBCntUYoUAl) (과제 필수) | 만듦. **평가자 공유 권한 설정 전** |
-| 웹 프로토타입 | 로컬에서 동작. **공개 배포 전** |
+| [웹 프로토타입](https://tmddn718-dev.github.io/MoaMoa/) | 공개됨 (GitHub Pages, `gh-pages` 브랜치) |
 | 디자인 캔버스 (보조) | https://claude.ai/artifact/6UNG42AbG1GYumk29Q8SLM — 비공개 |
 | 시연 영상 | 없음 |
 
 ## 권장 체험 순서
 웹 프로토타입 첫 화면에서 ① 친구들과 식당 정하기 → ② 예약 시간이 마감됐어요 → ③ 조건에 맞는 식당이 없어요(동의·거절). 상단 안내의 "시연 ·" 버튼은 다른 구성원의 행동을 대신 불러옵니다.
 
-실행: `npm install` 후 `npm run dev`
+접속: https://tmddn718-dev.github.io/MoaMoa/ · 로컬 실행: `npm install` 후 `npm run dev`
+
+재배포: `npm run build` 후 `dist/` 내용을 `gh-pages` 브랜치에 커밋·푸시 (main을 푸시해도 자동 반영되지 않음)
 
 ## Figma 구성
 00 Start Here · 01 Case Study(PDF를 이미지로 넣은 10프레임) · 02 Prototype(시작점 4개) · 03 All Screens(S01~S10 24개 + 추가 X) · 04 UX Flow & Logic · 05 Components & Styles · 06 Research & AI Log.
@@ -38,4 +40,3 @@ AI 웹 탐색(리서치), ChatGPT(개선안 탐색), Claude Code(구현·점검�
 - [ ] 작업 기간을 넣어 제출용 PDF 만들기: `APPLICANT=이름 PERIOD=기간 OUT=../제출/01_MOAMOA_Case_Study.pdf node scripts/casestudy.mjs`
 - [ ] Figma 공유를 "링크가 있는 모든 사용자 · 보기"로 바꾸고 시크릿 창에서 확인
 - [ ] Figma에서 ▶ 재생해 시나리오 3개를 직접 눌러보기
-- [ ] 웹 프로토타입을 낼 경우 배포하고 링크 추가

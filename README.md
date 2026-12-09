@@ -1,5 +1,7 @@
 # 모아모아 (MOAMOA) 프로토타입
 
+웹 프로토타입: https://tmddn718-dev.github.io/MoaMoa/
+
 [PRD](docs/PRD.md)와 [현행 디자인 시스템](docs/DESIGN_SYSTEM.md)을 기반으로 만든 모바일 웹 시연물입니다. 모든 식당·예약 데이터(주소·주차 안내 포함)는 가상이고 식당 사진은 AI 생성 이미지이며 Daum의 공식 서비스가 아닙니다.
 
 ## 실행

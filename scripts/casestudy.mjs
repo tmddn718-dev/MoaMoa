@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 // 제출용: APPLICANT=이름 PERIOD=기간 OUT=../제출/01_MOAMOA_Case_Study.pdf node scripts/casestudy.mjs
 const APPLICANT = process.env.APPLICANT ?? '';
 const PERIOD = process.env.PERIOD ?? '';
-const LINKS = [['Figma', 'https://www.figma.com/design/ExcZyJf8xf6qBCntUYoUAl']]; // 웹 프로토타입은 배포 후 추가
+const LINKS = [['웹 프로토타입', 'https://tmddn718-dev.github.io/MoaMoa/'], ['Figma', 'https://www.figma.com/design/ExcZyJf8xf6qBCntUYoUAl']];
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const tmp = mkdtempSync(join(tmpdir(), 'moamoa-deck-'));
