@@ -147,7 +147,7 @@ const PAGES = [
   </div>`],
   // 10
   ['AI & Prototype', `<h2>AI로 탐색과 구현을 빠르게 하고,<br>판단은 사람이 확인하고 고쳤습니다.</h2>
-  <div class="withui"><div style="width:1180px">
+  <div class="withui"><div style="width:1180px;gap:12px">
     ${table(['단계', '도구', '쓴 목적', '사람이 보고 고친 것', '한계'], [
       ['리서치', 'AI 웹 탐색', '공개 사례 정리', '원문 대조는 아직 하지 않음', '사실관계 미검증'],
       ['개선안 탐색', 'ChatGPT', '문제 항목·UI 예시', '요청서로 정리해 전달', '조사 결과가 아님'],
