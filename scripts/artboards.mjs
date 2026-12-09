@@ -62,9 +62,19 @@ const rows = [
   ]],
 ];
 
+// 시안 전용 기기 영역(390×844 노치 기기): 상태 바 47px, 홈 인디케이터 34px. 앱에서는 OS가 그린다.
+const device = `<style>.app{--safe-top:47px;--safe-bottom:34px;position:relative}</style>`
+  + `<svg aria-hidden="true" width="390" height="47" viewBox="0 0 390 47" fill="#000" style="position:absolute;top:0;left:0;z-index:4">`
+  + `<path d="M108 0h174a6 6 0 0 0-6 6v4a20 20 0 0 1-20 20H134a20 20 0 0 1-20-20V6a6 6 0 0 0-6-6z"/>`
+  + `<text x="55" y="30" text-anchor="middle" font-family="-apple-system, 'Pretendard Variable', sans-serif" font-size="17" font-weight="600">9:41</text>`
+  + `<path d="M297 26h3v4h-3zM302 24h3v6h-3zM307 21.500h3v8.500h-3zM312 19h3v11h-3z"/>`
+  + `<path d="M328 30l-3-3.600a4.500 4.500 0 0 1 6 0zM322.500 23.800a8.500 8.500 0 0 1 11 0l-1.700 2a6 6 0 0 0-7.600 0zM320 20.800a12.500 12.500 0 0 1 16 0l-1.700 2a10 10 0 0 0-12.600 0z"/>`
+  + `<rect x="343.500" y="19" width="24" height="11.500" rx="3.500" fill="none" stroke="#000" stroke-opacity=".35"/><rect x="345.500" y="21" width="20" height="7.500" rx="2"/><path d="M369 22.500a2.500 2.500 0 0 1 0 4.500z" opacity=".4"/></svg>`
+  + `<div aria-hidden="true" style="position:absolute;bottom:8px;left:128px;width:134px;height:5px;border-radius:3px;background:#000;z-index:4"></div>`;
+
 const out = rows.map(([title, list]) => ({ title, boards: list.map(([id, name, comp, s, props]) => ({
   id, name,
-  html: renderToStaticMarkup(h(AppContext.Provider, { value: { s, set() {}, go() {}, toast() {} } }, h(screen[comp], props)))
+  html: device + renderToStaticMarkup(h(AppContext.Provider, { value: { s, set() {}, go() {}, toast() {} } }, h(screen[comp], props)))
     .replace(/<dialog[\s\S]*?<\/dialog>/g, ''),
 })) }));
 writeFileSync(process.argv[2], JSON.stringify(out));

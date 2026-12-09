@@ -17,6 +17,9 @@ button, summary, label, .btn { -webkit-tap-highlight-color: transparent; user-se
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- layout ---------- */
+/* 노치·홈 인디케이터 영역. 디자인 시안(scripts/artboards.mjs)은 이 값만 덮어쓴다. */
+:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+.app > main:last-child { padding-bottom: calc(var(--spacing-8) + var(--safe-bottom)); }
 .app { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--color-bg-canvas); display: flex; flex-direction: column; }
 main { flex: 1; padding: var(--spacing-6) var(--layout-page-margin) var(--spacing-8); display: flex; flex-direction: column; gap: var(--spacing-8); }
 main.compare { gap: var(--spacing-5); }
@@ -37,7 +40,7 @@ main.finish { justify-content: safe center; }
 .demobar { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); padding: 0 var(--layout-page-margin);
   min-height: var(--layout-touch); background: var(--color-bg-inverse); color: var(--color-text-inverse); font-size: 12px; }
 .demobar button { background: none; border: 0; color: inherit; font-weight: 600; min-height: var(--layout-touch); display: flex; align-items: center; gap: var(--spacing-1); cursor: pointer; }
-.header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: var(--layout-header-height); padding: 0 var(--spacing-2);
+.header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: calc(var(--layout-header-height) + var(--safe-top)); padding: var(--safe-top) var(--spacing-2) 0;
   position: sticky; top: 0; background: var(--color-bg-surface); z-index: 3; border-bottom: 1px solid var(--color-border-subtle); }
 .header strong { text-align: center; font-size: 16px; font-weight: 600; }
 .wordmark { font-weight: 700; font-size: 18px; color: var(--color-brand-primary); }
@@ -48,7 +51,7 @@ main.finish { justify-content: safe center; }
 .tabs button { min-height: 48px; background: none; border: 0; border-bottom: 2px solid transparent; font-weight: 600; color: var(--color-text-tertiary); cursor: pointer; }
 .tabs button[aria-selected='true'] { color: var(--color-text-primary); border-color: var(--color-text-primary); }
 .bottomcta { position: sticky; bottom: 0; z-index: 3; background: var(--color-bg-surface); border-top: 1px solid var(--color-border-subtle); box-shadow: var(--elevation-sheet);
-  padding: var(--spacing-3) var(--layout-page-margin) calc(var(--spacing-3) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--spacing-2); }
+  padding: var(--spacing-3) var(--layout-page-margin) calc(var(--spacing-3) + var(--safe-bottom)); display: flex; flex-direction: column; gap: var(--spacing-2); }
 /* 첫 화면·홈: 앱처럼 로고를 왼쪽에 */
 .header:has(.wordmark) { grid-template-columns: 1fr 44px; }
 .header:has(.wordmark) > span:first-child:empty { display: none; }
@@ -215,7 +218,7 @@ figure.thumb { position: relative; overflow: hidden; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; font-size: 14px; line-height: 20px; }
 th, td { height: 48px; border-bottom: 1px solid var(--color-border-subtle); padding: var(--spacing-3) var(--spacing-2); text-align: left; vertical-align: top; }
 th:first-child { width: 76px; padding-left: 0; font-weight: 400; color: var(--color-text-tertiary); }
-thead th { position: sticky; top: var(--layout-header-height); z-index: 2; background: var(--color-bg-surface); color: var(--color-text-primary); font-weight: 600; vertical-align: middle; border-bottom-color: var(--color-border-default); }
+thead th { position: sticky; top: calc(var(--layout-header-height) + var(--safe-top)); z-index: 2; background: var(--color-bg-surface); color: var(--color-text-primary); font-weight: 600; vertical-align: middle; border-bottom-color: var(--color-border-default); }
 thead th:first-child { color: var(--color-text-tertiary); font-weight: 400; z-index: 3; }
 tr.group th { position: static; height: 36px; padding-block: var(--spacing-2); background: var(--color-bg-subtle); color: var(--color-text-primary); font-weight: 600; padding-left: var(--spacing-3); width: auto; }
 td .thumb { width: 100%; height: auto; aspect-ratio: 4 / 3; }
@@ -297,11 +300,11 @@ dialog::backdrop { background: var(--color-scrim); opacity: 0.5; }
 dialog.sheet { width: 100%; max-width: 480px; max-height: 85dvh; margin: auto auto 0; border-radius: var(--radius-3xl) var(--radius-3xl) 0 0; box-shadow: var(--elevation-dialog); }
 dialog.sheet[open] { display: flex; flex-direction: column; animation: up var(--motion-slow) var(--ease-enter); }
 dialog.sheet > header { display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-3) var(--spacing-3) 0 var(--layout-page-margin); }
-dialog.sheet > div { padding: var(--spacing-4) var(--layout-page-margin) calc(var(--spacing-6) + env(safe-area-inset-bottom)); overflow: auto; }
+dialog.sheet > div { padding: var(--spacing-4) var(--layout-page-margin) calc(var(--spacing-6) + var(--safe-bottom)); overflow: auto; }
 dialog.modal { width: min(320px, calc(100% - 40px)); border-radius: var(--radius-2xl); padding: var(--spacing-6); box-shadow: var(--elevation-dialog); }
 dialog.modal[open] { display: flex; flex-direction: column; gap: var(--spacing-3); animation: up var(--motion-slow) var(--ease-enter); }
 @keyframes up { from { transform: translateY(24px); opacity: 0; } }
-.toast { position: fixed; left: 50%; top: 112px; transform: translateX(-50%); width: max-content; max-width: min(90vw, 440px); padding: var(--spacing-3) var(--spacing-4);
+.toast { position: fixed; left: 50%; top: calc(112px + var(--safe-top)); transform: translateX(-50%); width: max-content; max-width: min(90vw, 440px); padding: var(--spacing-3) var(--spacing-4);
   border-radius: var(--radius-lg); background: var(--color-bg-inverse); color: var(--color-text-inverse); box-shadow: var(--elevation-floating); z-index: 5; pointer-events: none; } /* 알림이 아래 탭을 가려도 눌리게 */
 .toast:empty { display: none; }
 
