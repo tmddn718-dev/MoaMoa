@@ -153,8 +153,8 @@ a{color:#2563d9;text-decoration:none}
 .ui{display:flex;flex-direction:column;gap:12px;align-items:center}
 .ui>div{border:1px solid #d1d6db;border-radius:24px;overflow:hidden;background:#fff}
 iframe{width:390px;height:844px;border:0;transform-origin:0 0;display:block}
-.feature{display:flex;justify-content:center;align-items:center;gap:96px;flex:1;min-height:0}
-.feature .text{display:flex;flex-direction:column;gap:28px;flex:1;min-width:0;max-width:860px}.feature h2{margin-top:-16px}
+.feature{display:flex;justify-content:space-between;align-items:stretch;gap:64px;flex:1;min-height:0}
+.feature .text{display:flex;flex-direction:column;gap:28px;flex:1;min-width:0;max-width:860px}.feature h2{margin-top:-12px}.feature .uis{flex-shrink:0}
 .notes{list-style:none;display:flex;flex-direction:column;gap:24px;counter-reset:n}.notes li{counter-increment:n;display:flex;flex-direction:column;gap:4px;padding-left:52px;position:relative}
 .notes li::before{content:counter(n);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:17px;background:#2563d9;color:#fff;font:700 18px/34px 'Pretendard Variable';text-align:center}
 .notes b{font-size:26px}.notes span{font-size:22px;line-height:1.6;color:#4e5968}
